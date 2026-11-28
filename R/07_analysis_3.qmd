@@ -139,7 +139,7 @@ top5_characteristics <- mortality_summary |>
 top5_characteristics
 ```
 
-Visualizing
+Visualizing top5 characteristics in the graph. Top two characteristics are marked in red.
 
 ```{r}
 top5_plot <- top5_characteristics |>
@@ -225,7 +225,7 @@ diabetes_summary <- lifestyle_data |>
 diabetes_summary
 ```
 
-Visualizing the combinations
+Visualizing the combinations of CHF, physical activity and smoking
 
 ```{r}
 chf_plot <- chf_summary |>
@@ -282,7 +282,7 @@ ggsave(
 
 ```
 
-Combining graphs:
+Combining diabetes and CHF graphs:
 
 ```{r}
 
@@ -299,108 +299,56 @@ ggsave(
 )
 ```
 
+Next step - determine whether there is statistically significant association between lifestyle profiles and mortality outcomes
+
+H0: There is no association between lifestyle profiles and mortality among patients with CHF
+
+H1: There is an association between lifestyle profiles and mortality among patients with CHF
+
 ```{r}
 chf_test <- lifestyle_data |>
   filter(chf == "Congestive Heart Failure (CHF)") |>
-  unite(profile, smoker, physact, sep = " + ")
+  unite(profile, smoker, physact, sep = " + ") |> 
+  count(profile, death) |> 
+  pivot_wider(names_from = death,
+              values_from = n,
+              values_fill = 0)
 
-fisher.test(table(chf_test$profile, chf_test$death))
+chf_test |> 
+  select(-profile) |> 
+  fisher.test()
 ```
 
-Although patients with CHF had the highest overall mortality percentage (40%), differences in mortality across smoking and physical activity profiles were not statistically significant. However, the relatively small number of patients with CHF may limit the ability to detect an association.
+Although patients with CHF had the highest overall mortality percentage (40%), differences in mortality across smoking and physical activity profiles were not statistically significant as obtained p-value is greater than 0.05. There is insufficient statistical evidence that the combined smoking and physical activity profiles are associated with mortality among CHF patients.
+
+H0: There is no association between lifestyle profiles and mortality among patients with diabetes.
+
+H1: There is an association between lifestyle profiles and mortality among patients with diabetes.
 
 ```{r}
 diabetes_test <- lifestyle_data |>
   filter(diabetes == "Diabetes") |>
-  unite(profile, smoker, physact, sep = " + ")
+  unite(profile, smoker, physact, sep = " + ") |> 
+  count(profile, death) |> 
+  pivot_wider(names_from = death,
+              values_from = n,
+              values_fill = 0)
 
-fisher.test(table(diabetes_test$profile, diabetes_test$death))
+diabetes_test |> 
+  select(-profile) |> 
+  fisher.test()
 ```
+
+Since the p-value is smaller than 0.05, we reject the null hypothesis. This suggests that mortality differs across lifestyle profiles among patients with diabetes.
 
 The analysis demonstrated that patients with CHF and diabetes had high mortality percentages of 40% and 31.8%, respectively. Fisher's exact test revealed a statistically significant association between combined smoking and physical activity profiles and mortality among patients with diabetes (p = 0.01782), whereas no significant association was found among patients with CHF (p = 0.7729). These findings highlight the importance of investigating lifestyle factors alongside pre-existing illnesses to better understand mortality patterns. However, small patient groups and potential confounding factors limit the interpretation of these results, and no causal relationship can be established.
-
-After discussing with AI he suggested using Fishers test as it is better for small sample numbers. Are we leaving both statistical tests?
-
-The statistically significant result suggests that lifestyle characteristics, specifically combinations of smoking history and physical activity, are associated with mortality among patients with diabetes. This is biologically plausible because smoking and physical inactivity can contribute to cardiovascular complications and impaired glucose regulation.
-
-Statistical tests for the combinations, using logistic regression: to test whether smoking exposure and CHF/ smoking exposure and diabetes show a statistically significant interaction or joint effect on death.
-
-Smoking + CHF combinations
-
-```{r}
-chf_four_group_data <- lifestyle_data |>
-  filter(chf == "Congestive Heart Failure (CHF)") |>
-  drop_na(smoker, physact, death) |>
-  mutate(
-    profile = paste(smoker, physact, sep = " + ") |>
-      factor(levels = c(
-        "Never smoked + Physically active",
-        "Smoked + Physically active",
-        "Never smoked + Physically inactive",
-        "Smoked + Physically inactive"
-      ))
-  )
-
-chf_four_group_model <- glm(
-  formula = death ~ profile,
-  data = chf_four_group_data,
-  family = binomial()
-)
-
-chf_four_group_results <- tidy(
-  x = chf_four_group_model,
-  exponentiate = TRUE,
-  conf.int = TRUE
-)
-
-chf_four_group_results
-```
-
-Compared with the reference group of patients with neither smoking exposure nor CHF, having smoking exposure alone without CHF is not significantly associated with higher mortality odds. By contrast, mortality odds are significantly higher for patients with CHF alone and highest for those with both smoking exposure and CHF.
-
-The (Intercept) row gives the baseline odds of death for the healthiest reference group (No smoking exposure + No CHF).
-
-Smoking + diabetes combinations
-
-```{r}
-diab_four_group_data <- lifestyle_data |>
-  filter(diabetes == "Diabetes") |>
-  drop_na(smoker, physact, death) |>
-  mutate(
-    profile = paste(smoker, physact, sep = " + ") |>
-      factor(levels = c(
-        "Never smoked + Physically active",
-        "Smoked + Physically active",
-        "Never smoked + Physically inactive",
-        "Smoked + Physically inactive"
-      ))
-  )
-
-diab_four_group_model <- glm(
-  formula = death ~ profile,
-  data = diab_four_group_data,
-  family = binomial()
-)
-
-diab_four_group_results <- tidy(
-  x = diab_four_group_model,
-  exponentiate = TRUE,
-  conf.int = TRUE
-)
-
-diab_four_group_results
-```
-
-Compared with the reference group of patients with neither smoking exposure nor diabetes, neither smoking exposure alone without diabetes or diabetes alone without smoking exposure shows a statistically significant difference in mortality odds. By contrast, patients with both smoking exposure and diabetes have significantly higher mortality odds.
-
-The (Intercept) row gives the baseline odds of death for that healthiest reference group (No smoking exposure + No diabetes).
 
 Save data
 
 ```{r}
-write_tsv(x = chf_four_group_results,
-  file = "../results/07_analysis_3/smoking_chf_glm.tsv")
+write_tsv(x = chf_test,
+  file = "../results/07_analysis_3/smoking_chf_test.tsv")
 
-write_tsv(x = diab_four_group_results,
-  file = "../results/07_analysis_3/smoking_diabetes_glm.tsv")
+write_tsv(x = diabetes_test,
+  file = "../results/07_analysis_3/smoking_diabetes_test.tsv")
 ```
