@@ -321,9 +321,9 @@ chf_test |>
 
 Although patients with CHF had the highest overall mortality percentage (40%), differences in mortality across smoking and physical activity profiles were not statistically significant as obtained p-value is greater than 0.05. There is insufficient statistical evidence that the combined smoking and physical activity profiles are associated with mortality among CHF patients.
 
-H0: There is no association between lifestyle profiles and mortality among patients with diabetes
+H0: There is no association between lifestyle profiles and mortality among patients with diabetes.
 
-H1: There is an association between lifestyle profiles and mortality among patients with diabetes
+H1: There is an association between lifestyle profiles and mortality among patients with diabetes.
 
 ```{r}
 diabetes_test <- lifestyle_data |>
