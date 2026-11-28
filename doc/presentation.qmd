@@ -3,16 +3,58 @@ title: "Cardiovascular Risk and Brain MRI Markers"
 subtitle: "Group 5 — R for Bio Data Science Project"
 format:
   revealjs:
+    theme: simple
     self-contained: true
     slide-number: true
 ---
 
 ## Introduction: Clinical Context
 
-## Research Question & Aim
+-   Systemic cardiovascular and metabolic diseases impair vascular perfusion and blood-brain barrier integrity.
+-   Chronic vascular injury accelerates subclinical brain damage on MRI and cognitive decline:
+    -   **Brain MRI & cognitive markers:** Infarct volume (`volinf`), infarct count (`numinf`), white-matter grade (`whgrd`), brain atrophy (`atrophy`), and processing speed (`dsst`).
+    -   **Systemic risk & outcomes:** Heart failure (`chf`), coronary heart disease (`chd`), diabetes, systolic blood pressure (`sbp`), ankle-brachial index (`aai`), lifestyle factors, and all-cause mortality (`death`).
 
-## Methods
+------------------------------------------------------------------------
 
-## Results
+## Research Questions & Aim
 
-## Discussion
+------------------------------------------------------------------------
+
+## Methods: Data loading, cleaning and augmentation
+
+------------------------------------------------------------------------
+
+## Methods: Analytical Workflow
+
+-   **Exploration (`04_describe`, `05_analysis_1`):** Univariate distributions and bivariate mortality comparisons (chi\^2 tests for categorical variables; boxplots for numeric features).
+-   **Analysis 2 — PCA (`06_analysis_2`):** Centered/scaled PCA (`prcomp`) on 29 predictors (`obstime` excluded; `volinf` transformed via `log1p`); ranked PCs by ROC-AUC for mortality separation.
+-   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Fisher's exact tests and binomial GLMs across smoking $\times$ physical activity profiles within CHF and diabetes subgroups.
+-   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Spearman rank correlations (chosen after Shapiro–Wilk normality tests) and stratified stroke prevalence rates.
+-   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for all-cause mortality.
+
+------------------------------------------------------------------------
+
+## Results 1: Exploration
+
+------------------------------------------------------------------------
+
+## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
+
+------------------------------------------------------------------------
+
+## Results 3: Lifestyle & Pre-existing Conditions (`07_analysis_3`)
+
+------------------------------------------------------------------------
+
+## Results 4: Cardio–Brain Correlations & Stroke (`08_analysis_4`)
+
+------------------------------------------------------------------------
+
+## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
+
+------------------------------------------------------------------------
+
+## Discussion: Biological Insights & Limitations
+
+------------------------------------------------------------------------
