@@ -1,6 +1,12 @@
 ---
 title: "Cardiovascular Risk and Brain MRI Markers"
 subtitle: "Group 5 — R for Bio Data Science Project"
+author:
+  - "Butrimaite Ausrine (s253540) — @Ausrine-biotech"
+  - "D'Angelo Matteo (s263497) — @mda-bio"
+  - "Kulesza Anna Karolina (s234552) — @aniak120"
+  - "Macaluso Giulia (s263511) — @Giulia263511"
+  - "Seimeni Maria (s263494) — @MariaS2634"
 format:
   revealjs:
     theme: simple
@@ -8,12 +14,23 @@ format:
     slide-number: true
 ---
 
-## Introduction: Clinical Context
+## Introduction: Clinical Context & Dataset Overview
 
--   Systemic cardiovascular and metabolic diseases impair vascular perfusion and blood-brain barrier integrity.
--   Chronic vascular injury accelerates subclinical brain damage on MRI and cognitive decline:
-    -   **Brain MRI & cognitive markers:** Infarct volume (`volinf`), infarct count (`numinf`), white-matter grade (`whgrd`), brain atrophy (`atrophy`), and processing speed (`dsst`).
-    -   **Systemic risk & outcomes:** Heart failure (`chf`), coronary heart disease (`chd`), diabetes, systolic blood pressure (`sbp`), ankle-brachial index (`aai`), lifestyle factors, and all-cause mortality (`death`).
+::::: columns
+::: {.column width="50%"}
+**Clinical Context**
+
+-   Cardiovascular and metabolic conditions impair cerebral blood flow and vascular integrity, contributing to brain tissue injury, cognitive decline, and mortality.
+-   Examining systemic risk factors alongside brain MRI and cognitive markers helps clarify how vascular health relates to neurological outcomes and survival.
+:::
+
+::: {.column width="50%"}
+**The Dataset (`mriCardioVars`)**
+
+-   **Cohort:** 735 elderly participants from a U.S. observational study on cardiovascular and cerebrovascular incidence (30 variables originally).
+-   **Domains:** Combines cardiovascular/metabolic indicators (`chf`, `chd`, `diabetes`, `sbp`, `ldl`, `aai`, `plt`), lifestyle factors (smoking, alcohol, physical activity), brain MRI/cognitive markers (`volinf`, `numinf`, `whgrd`, `atrophy`, `dsst`), and survival follow-up (`death`, `obstime`).
+:::
+:::::
 
 ------------------------------------------------------------------------
 
@@ -27,10 +44,10 @@ format:
 
 ## Methods: Analytical Workflow
 
--   **Exploration (`04_describe`, `05_analysis_1`):** Univariate distributions and bivariate mortality comparisons (chi\^2 tests for categorical variables; boxplots for numeric features).
--   **Analysis 2 — PCA (`06_analysis_2`):** Centered/scaled PCA (`prcomp`) on 29 predictors (`obstime` excluded; `volinf` transformed via `log1p`); ranked PCs by ROC-AUC for mortality separation.
--   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Fisher's exact tests and binomial GLMs across smoking $\times$ physical activity profiles within CHF and diabetes subgroups.
--   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Spearman rank correlations (chosen after Shapiro–Wilk normality tests) and stratified stroke prevalence rates.
+-   **Exploration (`04_describe`, `05_analysis_1`):**
+-   **Analysis 2 — PCA (`06_analysis_2`):**
+-   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):**
+-   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):**
 -   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for all-cause mortality.
 
 ------------------------------------------------------------------------
