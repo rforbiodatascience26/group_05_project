@@ -80,6 +80,22 @@ format:
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
+:::: {.columns}
+
+::: {.column width="50%"}
+![Variance explained and AUC for death, per PC](../results/06_analysis_2/variance_explained+AUC.png){width="100%"}
+:::
+
+::: {.column width="50%"}
+![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contribution_plot.png){width="100%"}
+:::
+
+::::
+
+- PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
+- Diabetes: mortality 32% vs 15%, almost invisible to PCA
+- PCA never sees the outcome: next, a supervised approach
+
 ------------------------------------------------------------------------
 
 ## Results 3: Lifestyle factors, pre-existing illnesses and mortality
