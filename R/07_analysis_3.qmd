@@ -374,13 +374,3 @@ diabetes_test |>
 Since the p-value is smaller than 0.05, we reject the null hypothesis. This suggests that mortality differs across lifestyle profiles among patients with diabetes.
 
 The analysis demonstrated that patients with CHF and diabetes had high mortality percentages of 40% and 31.8%, respectively. Fisher's exact test revealed a statistically significant association between combined smoking and physical activity profiles and mortality among patients with diabetes (p = 0.01782), whereas no significant association was found among patients with CHF (p = 0.7729). These findings highlight the importance of investigating lifestyle factors alongside pre-existing illnesses to better understand mortality patterns. However, small patient groups and potential confounding factors limit the interpretation of these results, and no causal relationship can be established.
-
-Save data
-
-```{r}
-write_tsv(x = chf_test,
-  file = "../results/07_analysis_3/smoking_chf_test.tsv")
-
-write_tsv(x = diabetes_test,
-  file = "../results/07_analysis_3/smoking_diabetes_test.tsv")
-```
