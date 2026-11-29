@@ -7,7 +7,7 @@ editor_options:
 
 Following the PCA analysis, which suggested that some clinically relevant variables were not strongly represented by the main principal components, this analysis aimed to investigate the relationship between lifestyle factors, preexisting illnesses and mortality. How are lifestyle factors and pre-existing illnesses, individually and in combination, associated with mortality among patients?
 
-Loading library
+Loading library:
 
 ```{r}
 library(tidyverse)
@@ -15,7 +15,7 @@ library(patchwork)
 library(broom)
 ```
 
-Load clean data
+Load clean data:
 
 ```{r}
 clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
@@ -25,7 +25,7 @@ clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 view(clean_data)
 ```
 
-Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary hear disease, congestive heart failure, stroke, diabetes)
+Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, stroke, diabetes):
 
 ```{r}
 lifestyle_data <- clean_data |> 
@@ -55,14 +55,18 @@ lifestyle_data <- clean_data |>
 view(lifestyle_data)
 ```
 
-Checking if we have na values in lifestyle data
+Checking if we have missing values in lifestyle data:
 
 ```{r}
 
-colSums(is.na(lifestyle_data))
+lifestyle_data |> 
+  drop_na() |> 
+  count()
 ```
 
-Calculating mortality percentage
+We can see that as original dataset contains 673 values, there are no missing values
+
+Calculating mortality percentage:
 
 ```{r}
 mortality_summary <- lifestyle_data |>
@@ -71,45 +75,50 @@ mortality_summary <- lifestyle_data |>
     names_to = "variable",
     values_to = "category"
   ) |> 
-  group_by(variable, category) |> 
-  summarise(
-    total_patients = n(),
-    number_deaths = sum(death == 1),
-    percentage_death = number_deaths / total_patients * 100,
-    .groups = "drop"
-  )
+  count(variable, category, death) |> 
+  pivot_wider(
+    names_from = death,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = "death_"
+  ) |> 
+  mutate(
+    total_patients = death_0 + death_1,
+    number_deaths = death_1,
+    percentage_death = number_deaths / total_patients * 100
+  ) |> 
+  select(variable, category, total_patients, number_deaths, percentage_death)
 
 view(mortality_summary)
 ```
 
-Visualizing all characteristics by mortality percentage
+Visualizing all characteristics by mortality percentage:
 
 ```{r}
 plot <- mortality_summary |>
-  mutate(
-    characteristic = paste(category)
-  ) |>
   ggplot(aes(
-    x = reorder(category, percentage_death),
+    x = fct_reorder(category, percentage_death),
     y = percentage_death
   )) +
-  geom_col(aes(fill = category == "Congestive Heart Failure (CHF)" | category == "Diabetes"),
-         width = 0.6) +
-scale_fill_manual(
-  values = c("TRUE" = "firebrick", "FALSE" = "steelblue"),
-  guide = "none"
-) +
+  geom_col(
+    aes(fill = category == "Congestive Heart Failure (CHF)" | category == "Diabetes"),
+    width = 0.6
+  ) +
+  scale_fill_manual(
+    values = c("TRUE" = "firebrick", "FALSE" = "steelblue" ),
+    guide = "none"
+  ) +
   geom_text(
-    aes(label = paste0(
-      round(percentage_death, 1), "%"
-    )),
+    aes(label = scales::label_number(
+      accuracy = 0.1, suffix = "%"
+    )(percentage_death)),
     hjust = -0.2,
     size = 4
   ) +
   coord_flip() +
   scale_y_continuous(
     expand = expansion(mult = c(0, 0.2))
-  ) +
+  )+
   labs(
     title = "Characteristics by mortality",
     x = NULL,
@@ -128,7 +137,7 @@ ggsave(
 )
 ```
 
-Selecting top five characteristics
+Selecting top five characteristics:
 
 ```{r}
 top5_characteristics <- mortality_summary |>
@@ -139,27 +148,25 @@ top5_characteristics <- mortality_summary |>
 top5_characteristics
 ```
 
-Visualizing top5 characteristics in the graph. Top two characteristics are marked in red.
+Visualizing top5 characteristics in the graph. Top two characteristics are marked in red:
 
 ```{r}
 top5_plot <- top5_characteristics |>
-  mutate(
-    characteristic = paste(category)
-  ) |>
   ggplot(aes(
-    x = reorder(category, percentage_death),
+    x = fct_reorder(category, percentage_death),
     y = percentage_death
   )) +
-  geom_col(aes(fill = variable == "chf" | variable == "diabetes"),
+  geom_col(
+    aes(fill = variable == "chf" | variable == "diabetes"),
          width = 0.6) +
 scale_fill_manual(
   values = c("TRUE" = "firebrick", "FALSE" = "steelblue"),
   guide = "none"
 ) +
   geom_text(
-    aes(label = paste0(
-      round(percentage_death, 1), "%"
-    )),
+    aes(label = scales::label_number(
+      accuracy = 0.1, suffix = "%"
+    )(percentage_death)),
     hjust = -0.2,
     size = 4
   ) +
@@ -185,23 +192,27 @@ ggsave(
 )
 ```
 
-Patients with CHF and diabetes showed high observed mortality percentages of 40% and 31.8%, respectively. Although smoking alone was not previously found to be statistically significantly associated with mortality, investigating lifestyle characteristics alongside pre-existing illnesses may reveal additional mortality patterns. From a biological perspective, smoking and physical inactivity may contribute to cardiovascular complications and impaired metabolic regulation. However, small patient groups and potential confounding factors, such as age and sex, limit the interpretation of these findings.
+Patients with CHF and diabetes showed high mortality percentages of 40% and 31.8%, respectively. Although smoking alone was not previously found to be statistically significantly associated with mortality, investigating lifestyle characteristics together with pre-existing illnesses may show additional mortality patterns. From a biological perspective, smoking and physical inactivity may contribute to cardiovascular complications and impaired metabolic regulation. Based on this we wanted to find out if the combination of pre-existing illnesses and lifestyle factors (smoking and diabetes) is associated with higher mortality.
 
-Is the combination of pre-existing illnesses and lifestyle factors (smoking and diabetes) is associated with higher mortality?
-
-Selecting only patients with CHF and dividing it into four lifestyle groups
+Selecting only patients with CHF and dividing it into four lifestyle groups:
 
 ```{r}
 chf_summary <- lifestyle_data |>
   filter(chf == "Congestive Heart Failure (CHF)") |>
-  group_by(smoker, physact) |>
-  summarise(
-    total_patients = n(),
-    number_deaths = sum(death == 1),
-    number_alive = sum(death == 0),
-    percentage_death = number_deaths / total_patients * 100,
-    .groups = "drop"
-  ) |>
+  count(smoker, physact, death) |> 
+  pivot_wider(
+    names_from = death,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = "death_"
+  ) |> 
+  mutate(
+    total_patients = death_0 + death_1,
+    number_deaths = death_1,
+    number_alive = death_0,
+    percentage_death = number_deaths / total_patients * 100
+  ) |> 
+  select(smoker, physact, total_patients, number_deaths, number_alive, percentage_death) |> 
   arrange(desc(percentage_death))
 
 chf_summary
@@ -212,20 +223,27 @@ Selecting only patients with diabetes and dividing it into four lifestyle groups
 ```{r}
 diabetes_summary <- lifestyle_data |>
   filter(diabetes == "Diabetes") |>
-  group_by(smoker, physact) |>
-  summarise(
-    total_patients = n(),
-    number_deaths = sum(death == 1),
-    number_alive = sum(death == 0),
-    percentage_death = number_deaths / total_patients * 100,
-    .groups = "drop"
-  ) |>
+  count(smoker, physact, death) |> 
+  pivot_wider(
+    names_from = death,
+    values_from = n,
+    values_fill = 0,
+    names_prefix = "death_"
+  ) |> 
+  mutate(
+    total_patients = death_0 + death_1,
+    number_deaths = death_1,
+    number_alive = death_0,
+    percentage_death = number_deaths / total_patients * 100
+  ) |> 
+  select(smoker, physact, total_patients, number_deaths, number_alive, percentage_death) |> 
   arrange(desc(percentage_death))
+
 
 diabetes_summary
 ```
 
-Visualizing the combinations of CHF, physical activity and smoking
+Visualizing the combinations of CHF, physical activity and smoking:
 
 ```{r}
 chf_plot <- chf_summary |>
@@ -235,8 +253,14 @@ chf_plot <- chf_summary |>
     fill = physact
   )) +
   geom_col(position = "dodge") +
+   scale_fill_manual(
+    values = c(
+    "Physically active" = "#729B79",
+    "Physically inactive" = "#B85C5C"
+    )
+  ) +
   labs(
-    title = "Mortality among patients with CHF",
+    title = "Mortality among patients with CHF (Congestive Heart Failure)",
     x = "Smoking history",
     y = "Mortality (%)",
     fill = "Physical activity"
@@ -262,6 +286,12 @@ diabetes_plot <- diabetes_summary |>
     fill = physact
   )) +
   geom_col(position = "dodge") +
+  scale_fill_manual(
+    values = c(
+    "Physically active" = "#729B79",
+    "Physically inactive" = "#B85C5C"
+    )
+  ) +
   labs(
     title = "Mortality among patients with diabetes",
     x = "Smoking history",
@@ -299,11 +329,11 @@ ggsave(
 )
 ```
 
-Next step - determine whether there is statistically significant association between lifestyle profiles and mortality outcomes
+Next step - determine whether there is statistically significant association between lifestyle profiles and mortality outcomes:
 
-H0: There is no association between lifestyle profiles and mortality among patients with CHF
+H0: There is no association between lifestyle profiles and mortality among patients with CHF.
 
-H1: There is an association between lifestyle profiles and mortality among patients with CHF
+H1: There is an association between lifestyle profiles and mortality among patients with CHF.
 
 ```{r}
 chf_test <- lifestyle_data |>
@@ -320,6 +350,8 @@ chf_test |>
 ```
 
 Although patients with CHF had the highest overall mortality percentage (40%), differences in mortality across smoking and physical activity profiles were not statistically significant as obtained p-value is greater than 0.05. There is insufficient statistical evidence that the combined smoking and physical activity profiles are associated with mortality among CHF patients.
+
+Next step - perform statistical analysis for diabetes data:
 
 H0: There is no association between lifestyle profiles and mortality among patients with diabetes.
 
@@ -342,13 +374,3 @@ diabetes_test |>
 Since the p-value is smaller than 0.05, we reject the null hypothesis. This suggests that mortality differs across lifestyle profiles among patients with diabetes.
 
 The analysis demonstrated that patients with CHF and diabetes had high mortality percentages of 40% and 31.8%, respectively. Fisher's exact test revealed a statistically significant association between combined smoking and physical activity profiles and mortality among patients with diabetes (p = 0.01782), whereas no significant association was found among patients with CHF (p = 0.7729). These findings highlight the importance of investigating lifestyle factors alongside pre-existing illnesses to better understand mortality patterns. However, small patient groups and potential confounding factors limit the interpretation of these results, and no causal relationship can be established.
-
-Save data
-
-```{r}
-write_tsv(x = chf_test,
-  file = "../results/07_analysis_3/smoking_chf_test.tsv")
-
-write_tsv(x = diabetes_test,
-  file = "../results/07_analysis_3/smoking_diabetes_test.tsv")
-```

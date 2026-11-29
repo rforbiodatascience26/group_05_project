@@ -9,6 +9,7 @@ Library
 library("tidyverse")
 library("ggplot2")
 library("broom")
+library("patchwork")
 ```
 
 Load the clean and augmented data
@@ -70,7 +71,8 @@ pca_all |>
 pca_all |>
   tidy(matrix = "rotation") |>
   filter(PC <= 2) |> # prcomp orders PC values from highest variance to lowest
-  pivot_wider(names_from = PC, names_prefix = "PC", values_from = value) |>
+  pivot_wider(names_from = PC, names_prefix = "PC", 
+              values_from = value) |>
   rename(variable = column) |>
   arrange(desc(abs(PC2))) |>
   print(n = 29) # printing them all
@@ -78,22 +80,18 @@ pca_all |>
 pca_plot <- pca_all |>
   augment(x_data) |> # .fitted is needed to avoid confusion between var names!
   mutate(death = if_else(death == 1, "Death", "No death")) |>
-  ggplot(aes(x = .fittedPC1, y = .fittedPC2, colour = death)) +
+  ggplot(aes(x = .fittedPC1, 
+             y = .fittedPC2, 
+             colour = death)) +
   geom_point(alpha = 0.6) +
   stat_ellipse() +
-  scale_colour_manual(values = c("No death" = "steelblue", "Death" = "tomato")) +
-  labs(title = "PCA of all patients", colour = NULL) +
+  scale_colour_manual(values = c("No death" = "steelblue", 
+                                 "Death" = "tomato")) +
+  labs(title = "PCA of all patients", 
+       colour = NULL) +
   theme_minimal(base_size = 11)
 
 pca_plot
-
-ggsave(
-  "../results/06_analysis_2/pca_scores_by_death.png",
-  pca_plot,
-  width = 20,
-  height = 15,
-  dpi = 300
-)
 ```
 
 Now that we have all the PCs we run augment again to attach each PC to x_data. We then transform the table to a long one which has only death PC and score; now it's possible to group by PC and compute the AUC (via rank formula).
@@ -129,19 +127,36 @@ pc_summary <- pca_all |>
   left_join(pc_auc, by = "PC")
 
 p_var <- pc_summary |>
-  ggplot(aes(x = PC, y = percent * 100)) +
+  ggplot(aes(x = PC, 
+             y = percent * 100)) +
   geom_col(fill = "steelblue") +
-  labs(title = "Variance explained by each PC", x = NULL, y = "Variance (%)") +
+  labs(title = "Variance explained by each PC", 
+       x = NULL, 
+       y = "Variance (%)") +
   theme_minimal(base_size = 11)
 
 p_auc <- pc_summary |>
-  ggplot(aes(x = PC, y = auc)) +
-  geom_hline(yintercept = 0.5, linetype = "dashed", colour = "grey50") +
-  geom_point(colour = "tomato", size = 2) +
-  labs(title = "How well each PC separates deceased from alive", x = "PC", y = "AUC") +
+  ggplot(aes(x = PC, 
+             y = auc)) +
+  geom_hline(yintercept = 0.5, 
+             linetype = "dashed", 
+             colour = "grey50") +
+  geom_point(colour = "tomato", 
+             size = 2) +
+  labs(title = "How well each PC separates deceased from alive", 
+       x = "PC", 
+       y = "AUC") +
   theme_minimal(base_size = 11)
 
 p_var / p_auc
+
+ggsave(
+  "../results/06_analysis_2/variance_explained+AUC.png",
+  pca_plot,
+  width = 20,
+  height = 15,
+  dpi = 300
+)
 ```
 
 Now, it's time to see how variables actually contribute towards death, and how they weigh on PC1 and PC2.
@@ -158,15 +173,19 @@ contrib <- pca_all |>
   summarise(contribution = sum(abs(value)))
 
 assoc <- x_data |>
-  pivot_longer(-death, names_to = "coloumn", values_to = "value") |>
-  group_by(coloumn) |>
+  pivot_longer(-death, names_to = "column", 
+               values_to = "value") |>
+  group_by(column) |>
   summarise(r_death = abs(cor(value, death)))
 
 contr_plot <- contrib |>
-  left_join(association, by = "column") |>
-  ggplot(aes(x = contribution, y = r_death, label = column)) +
+  left_join(assoc, by = "column") |>
+  ggplot(aes(x = contribution, 
+             y = r_death, 
+             label = column)) +
   geom_point(colour = "steelblue") +
-  geom_text(size = 3, vjust = -0.6) +
+  geom_text(size = 3, 
+            vjust = -0.6) +
   labs(
     title = "Contribution to PC1 and PC2 vs association with death",
     x = "Contribution to PC1 and PC2 (sum of absolute loadings)",
@@ -174,7 +193,15 @@ contr_plot <- contrib |>
   ) +
   theme_minimal(base_size = 11)
 
-variable_plot
+contr_plot
+
+ggsave(
+  "../results/06_analysis_2/contribution_plot.png",
+  pca_plot,
+  width = 20,
+  height = 15,
+  dpi = 300
+)
 ```
 
 The variables most associated with death (dsst, stroke, aai, volinf) are well captured by PC2.

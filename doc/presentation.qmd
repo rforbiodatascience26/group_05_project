@@ -40,65 +40,90 @@ format:
 
 ## Methods: Data loading, cleaning and augmentation
 
+- Downloaded the data from url, processed and saved as tsv.
+- Converted the units to metric system.
+- Recoded invalid or non-informative responses as `NA`.
+- Removed irrelevant columns (-rownames, -ptid, -mridate)
+- Checked missing values in every column
+- Removed patients with missing information
+- Extracted information from two columns describing smoking to make new one:
+  'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
+  "current" - active smoker)
+
 ------------------------------------------------------------------------
 
 ## Methods: Analytical Workflow
 
 -   **Exploration (`04_describe`, `05_analysis_1`):**
 -   **Analysis 2 — PCA (`06_analysis_2`):**
--   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisger's exact tests to investigate the significance of association between lifestyle profiles and mortality among patients with CHF and diabetes
+-   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
 -   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):**
--   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for all-cause mortality.
+-   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for mortality.
 
 ------------------------------------------------------------------------
 
 ## Results 1: Exploration
 
+::::: columns
+::: {.column width="30%"}
+**Distribution of categorical values**
+
+![](../results/04_describe/Character_variables_plot.png){width="100%"}
+:::
+
+::: {.column width="70%"}
+**Distribution of numerical variables**
+
+![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
+:::
 ------------------------------------------------------------------------
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
-------------------------------------------------------------------------
+:::: {.columns}
 
-## Results 3: Lifestyle & Pre-existing Conditions (`07_analysis_3`)
-
-## How are lifestyle factors and pre-existing illnesses, individually and in combination, associated with mortality among patients?
-
-::::: columns
-::: {.column width="35%"}
-**Key findings**
-
--   CHF showed the highest mortality (40%).
--   Diabetes was associated with 31.8% mortality.
--   Physical inactivity and smoking were also among the top five characteristics.
-
-**Further investigation**
-
-CHF and diabetes were selected for combined lifestyle analysis.
+::: {.column width="50%"}
+![Variance explained and AUC for death, per PC](../results/06_analysis_2/variance_explained+AUC.png){width="100%"}
 :::
 
-::: {.column width="65%"}
-![](../results/07_analysis_3/top5_plot.png){width="65%"}
+::: {.column width="50%"}
+![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contribution_plot.png){width="100%"}
+:::
+
+::::
+
+- PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
+- Diabetes: mortality 32% vs 15%, almost invisible to PCA
+- PCA never sees the outcome: next, a supervised approach
+
+------------------------------------------------------------------------
+
+## Results 3: Lifestyle factors, pre-existing illnesses and mortality
+
+::::: columns
+::: {.column width="40%"}
+**Characteristics with highest mortality**
+
+![](../results/07_analysis_3/top5_plot.png){width="100%"}
+:::
+
+::: {.column width="60%"}
+**Mortality across lifestyle profiles**
+
+![](../results/07_analysis_3/combined_mortality_plot.png){width="100%"}
 :::
 :::::
 
-## Does mortality differ across lifestyle profiles among patients with CHF and diabetes?
+**Fisher's test**
 
-![](../results/07_analysis_3/combined_mortality_plot.png){width="90%"}
+| Patient group | p-value | Significance    |
+|---------------|--------:|-----------------|
+| CHF           |  0.7729 | Not significant |
+| Diabetes      |  0.0178 | **Significant** |
 
-## Statistical analysis of lifestyle profiles and mortality
+Lifestyle profiles were significantly associated with mortality among patients with diabetes, but no significant association was detected among patients with CHF.
 
-**Fisher's exact test (α = 0.05)**
-
--   **H₀:** No association between lifestyle profiles and mortality.
--   **H₁:** An association between lifestyle profiles and mortality.
-
-| Patient group | p-value | Statistical significance |
-|---------------|---------|--------------------------|
-| CHF           | 0.7729  | Not significant          |
-| Diabetes      | 0.0178  | **Significant**          |
-
-Lifestyle profiles were significantly associated with mortality among patients with diabetes, but not among patients with CHF.
+------------------------------------------------------------------------
 
 ## Results 4: Cardio–Brain Correlations & Stroke (`08_analysis_4`)
 
@@ -106,8 +131,34 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 ## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
 
+## Which factors remain independently associated with mortality when modeled together?
+
+::::: columns
+::: {.column width="35%"}
+**Model**
+
+Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age`, `sex`, comorbidities, smoking, `AAI`, `DSST`, and `log1p(volinf)`.
+
+**Key findings**
+
+-   **Higher odds (**$p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), and male sex (\~1.7).
+-   **Lower odds (**$p < 0.05$): Higher `AAI` and `DSST`.
+-   **Non-significant (**$p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
+:::
+
+::: {.column width="65%"}
+![](../results/09_analysis_5/adjusted_or_plot.png){width="95%"}
+:::
+:::::
+
 ------------------------------------------------------------------------
 
 ## Discussion: Biological Insights & Limitations
+
+------------------------------------------------------------------------
+
+-   **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+
+-   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
 
 ------------------------------------------------------------------------

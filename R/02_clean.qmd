@@ -6,8 +6,6 @@ format: html
 Library
 ```{r}
 library("tidyverse")
-library("fs")
-library("janitor")
 ```
 
 Load the unclean data
@@ -35,7 +33,8 @@ names(unclean_data)
 
 Removing insignificant columns
 ```{r}
-unclean_data <- unclean_data %>% select(-rownames, -ptid, -mridate)
+unclean_data <- unclean_data |> 
+  select(-rownames, -ptid, -mridate)
 ```
 
 Inspect race values
