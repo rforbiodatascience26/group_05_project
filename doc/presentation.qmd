@@ -48,7 +48,7 @@ format:
 -   **Analysis 2 — PCA (`06_analysis_2`):**
 -   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
 -   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):**
--   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for all-cause mortality.
+-   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for mortality.
 
 ------------------------------------------------------------------------
 
