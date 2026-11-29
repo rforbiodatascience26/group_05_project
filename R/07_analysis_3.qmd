@@ -25,7 +25,7 @@ clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 view(clean_data)
 ```
 
-Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, stroke, diabetes):
+Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, diabetes):
 
 ```{r}
 lifestyle_data <- clean_data |> 
