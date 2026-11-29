@@ -64,7 +64,18 @@ format:
 
 ## Results 1: Exploration
 
+::::: columns
+::: {.column width="30%"}
+**Distribution of categorical values**
 
+![](../results/04_describe/Character_variables_plot.png){width="100%"}
+:::
+
+::: {.column width="70%"}
+**Distribution of numerical variables**
+
+![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
+:::
 ------------------------------------------------------------------------
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
