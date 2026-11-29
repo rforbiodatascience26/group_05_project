@@ -260,7 +260,7 @@ chf_plot <- chf_summary |>
     )
   ) +
   labs(
-    title = "Mortality among patients with CHF",
+    title = "Mortality among patients with CHF (Congestive Heart Failure)",
     x = "Smoking history",
     y = "Mortality (%)",
     fill = "Physical activity"
