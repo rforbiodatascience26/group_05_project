@@ -118,3 +118,9 @@ Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age
 ## Discussion: Biological Insights & Limitations
 
 ------------------------------------------------------------------------
+
+-   **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+
+-   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
+
+------------------------------------------------------------------------
