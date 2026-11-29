@@ -40,6 +40,16 @@ format:
 
 ## Methods: Data loading, cleaning and augmentation
 
+- Downloaded the data from url, processed and saved as tsv.
+- Converted the units to metric system.
+- Recoded invalid or non-informative responses as `NA`.
+- Removed irrelevant columns (-rownames, -ptid, -mridate)
+- Checked missing values in every column
+- Removed patients with missing information
+- Extracted information from two columns describing smoking to make new one:
+  'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
+  "current" - active smoker)
+
 ------------------------------------------------------------------------
 
 ## Methods: Analytical Workflow
@@ -53,6 +63,7 @@ format:
 ------------------------------------------------------------------------
 
 ## Results 1: Exploration
+
 
 ------------------------------------------------------------------------
 
