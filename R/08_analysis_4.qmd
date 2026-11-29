@@ -4,6 +4,8 @@ format: html
 editor: visual
 ---
 
+#### 8.1 Correlation analysis of clinical variables
+
 This part of our project explores if cardiovascular and metabolic risk indicators correlate with neurological markers of brain damage.
 
 Load libraries
@@ -47,27 +49,7 @@ cor_data |>
   str() 
 ```
 
-Prepare the data set for correlation analysis: The variables `stroke` and `chd` are ordinal, including 3 categories (0,1,2). We split the initial variables into 2 new ones:
-
--stroke -\> stroke_tia (tia: transient ischemic attack), stroke_event
-
--chd -\> chd-angina, chd_mi (mi: myocardial infarction) (abbreviations from rigr package documentation)
-
-```{r}
-cor_data <- cor_data |>
-  mutate(stroke_tia = case_when(stroke == 1 ~ 1,
-                                  .default = 0),
-         stroke_event = case_when(stroke == 2 ~ 1,
-                                  .default = 0),
-         chd_angina = case_when(chd == 1 ~ 1,
-                                  .default = 0),
-         chd_mi = case_when(chd == 2 ~ 1,
-                                  .default = 0)) |>
-  select(-stroke,
-         -chd)
-```
-
-Check normality of numeric (continuous) variables
+Check normality of continuous variables
 
 ```{r}
 cor_data |> 
@@ -78,7 +60,7 @@ cor_data |>
   map(shapiro.test)
 ```
 
-The variables in the subset are classified as binary, ordinal, discrete or continuous which are not normally distributed (p-value\<0.05), for this reason we choose the Spearman correlation method.
+The variables in the subset are classified as binary, ordinal, discrete and continuous which are not normally distributed (p-value\<0.05), for this reason Spearman correlation method was selected.
 
 Study the correlation between the variables associated with brain and cardiovascular/metabolic health.
 
@@ -89,17 +71,15 @@ Study the correlation between the variables associated with brain and cardiovasc
          atrophy,  
          whgrd,  
          numinf,  
-         volinf,  
-         stroke_tia,  
-         stroke_event)  
+         volinf,
+         stroke)  
  cardio_met_vars <- cor_data |> 
    select(sbp,  
          ldl,  
          aai,  
          chf,  
-         diabetes,  
-         chd_angina, 
-         chd_mi,  
+         diabetes,
+         chd,  
          plt)  
  
  cor_matrix <- round(cor(brain_vars,
@@ -115,7 +95,7 @@ cor_matrix |>
  range()
 ```
 
-Tidy the data before visualization
+Tidy the data before visualization: converting the correlation matrix into a tibble, change the name of the first column to match the brain variables, use of *pivot_longer()* to add two columns, one for the cardio/metabolic variables and one for the correlation values of each pair (brain-cardio_met).
 
 ```{r}
 cor_tbl <- cor_matrix |>
@@ -137,12 +117,13 @@ cor_heatmap <- cor_tbl |>
                        mid = "white",
                        high = "darkmagenta",
                        midpoint = 0,
+                  # adjust to narrower range limit than [-1,1] - better visual contrast
                        limits = c(-0.35,0.35)) +
   labs(title = "Correlation between brain and cardiovascular/metabolic variables",
        x = "Brain variables",
        y = "Cardiovascular/metabolic variables",
        fill = "correlation",
-       caption = "Note: Color scale limited to [-0.35, 0.35] to improve visual contrast.")+
+       caption = "Note: Color scale limited to [-0.35, 0.35] to improve visual contrast.") +
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(hjust = 0.5,
                                   margin = margin(b = 15), 
@@ -161,18 +142,35 @@ ggsave("../results/08_analysis_4/correlation_heatmap.png",
        dpi = 300)
 ```
 
-The heatmap shows that the correlations between the two sets of variables are weak, as their values have a range of -0.16570 - 0.20605 and the correlation is stronger when the value is closer to +/- 1.
+The heatmap shows that the correlations between the two sets of variables are weak, as their values have a range of -0.16884 - 0.20605 and the correlation is stronger with a value closer to +/- 1.
 
-The strongest positive correlation in this analysis, is between `dsst` (Digit Symbol Substitution Test score) and `aai` (Ankle Brachial Index). Ankle Brachial Index reflects overall vascular health and blood flow, while the Digit Symbol Substitution score is a neurophychological test used to assess cognitive performance. Therefore, a normal aai (1.0-1.4) indicates good circulation which helps maintain healthy blood flow to the brain and supports better cognitive processing on the dsst (higher score). This connection between blood flow and brain function could explain why the two variables show a positive correlation. Furthermore, `aai` shows negative correlation with the other brain variables (`numinf`, `volinf`, `stroke_event` and `whgrd`). Since a lower `aai` indicates poorer circulation, worse vascular health would go with a higher number and volume of infarcts and more white-matter damage (`whgrd`). In contrast, `sbp` (Systolic Blood Pressure) shows the strongest negative correlation with `dsst` and positive with the rest of the brain variables.
+Next, we focused our exploratory analysis on categorical variables, since spearman correlation coefficient provides only a limited understanding between them.
 
-Diabetes and cardiovascular risk indicators (`chf`, `chd_mi`, `chd_angina`) show positive correlations with `stroke_event` and `volinf`. All of these conditions can damage blood vessels and affect the blood flow to the brain, which could explain the association.
+#### 8.2 Stroke association analysis with cardiovascular and metabolic risk indicators
 
-Finally, `atrophy` , `stroke_tia`, `plt` and `ldl` show the weakest correlations (values closer to 0).
+Data preparation: `stroke` and `chd` are ordinal, including 3 categories (0,1,2). We create 2 new binary variables:
 
-Next, we focused our exploratory analysis on binary variables, since spearman correlation coefficient provides only a limited understanding between them. More specifically, we selected the vascular and metabolic risk indicators in relation to `stroke_event` to compare the percentage of people with and without each condition who had a stroke event.
+-   stroke -\> stroke_tia (tia:transient ischemic attack), stroke_event
+-   chd -\> chd_angina, chd_mi (mi: myocardial infarction) *(abbreviations from rigr package documentation)*
 
 ```{r}
-bar_plot <- cor_data |> 
+cor_data_aug <- cor_data |> 
+  mutate(stroke_tia = case_when(stroke == 1 ~ 1,
+                                .default = 0),
+         stroke_event = case_when(stroke == 2 ~ 1,
+                                  .default = 0),
+         chd_angina = case_when(chd == 1 ~ 1,
+                                .default = 0),
+         chd_mi = case_when(chd == 2 ~ 1,
+                            .default = 0)) |> 
+  select(-stroke,
+         -chd)
+```
+
+We selected the vascular and metabolic risk indicators in relation to `stroke_event` to compare the percentage of people with and without each condition who had a stroke event.
+
+```{r}
+bar_plot <- cor_data_aug |> 
   select(chf, 
          diabetes, 
          chd_angina, 
@@ -223,12 +221,4 @@ ggsave("../results/08_analysis_4/stroke_event_rate_by_condition.png",
        dpi = 300)
 ```
 
-The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 18-26% in people with one, with `chf` representing the highest rate. This suggests that cardiac and metabolic conditions may be associated with a higher chance of having a stroke, which also agrees with the positive correlations in the heatmap. However, the goal of this analysis was to explore possible correlations between variables and not building a model to predict a stroke event. Finally, the percentages are not very precise as the number of people with a condition is small and the same people can have several conditions.
-
-Sources used for understanding the biological context of the variables:
-
-<https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
-
-<https://pubmed.ncbi.nlm.nih.gov/27496932/>
-
-<https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
+The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 18-26% in people with one, with `chf` (congestive heart failure) representing the highest rate.
