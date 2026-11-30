@@ -158,8 +158,7 @@ Exploratory: AUCs computed on all 110 deaths, without validation.
 ![](../results/07_analysis_3/combined_mortality_plot.png){width="100%"}
 :::
 :::::
-::: {style="text-align: center;"}
-**Fisher's test**
+
 
 | Patient group | p-value | Significance    |
 |---------------|--------:|-----------------|
@@ -215,8 +214,8 @@ Lifestyle profiles were significantly associated with mortality among patients w
 -   **Biological insights:**
 
     -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
-    
-     -   Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
+
+    -   Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
 
     -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
 
@@ -246,4 +245,4 @@ Lifestyle profiles were significantly associated with mortality among patients w
 <https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
 ```
 
-**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
+**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group. :::::::
