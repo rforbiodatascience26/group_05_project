@@ -32,24 +32,42 @@ format:
 :::
 :::::
 
+```{=html}
+<style>
+.reveal {
+  font-size: 22px;
+}
+
+.reveal h2 {
+  font-size: 1.55em;
+  margin-bottom: 0.45em;
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.reveal .slides section img {
+  max-height: 360px;
+  width: auto;
+  object-fit: contain;
+}
+</style>
+```
+
 ------------------------------------------------------------------------
 
 ## Research Questions & Aim
 
 **Research question**
 
-How are cardiovascular and metabolic conditions, lifestyle factors
-and brain health markers associated with mortality among individuals?
+How are cardiovascular and metabolic conditions, lifestyle factors and brain health markers associated with mortality among individuals?
 
 **Aim**
 
-To better understand mortality patterns among patients and indentify which characteristics are the most strongly associated with it, focusing on:
+To better understand mortality patterns among patients and identify which characteristics are the most strongly associated with it, focusing on:
 
-- Exploring patterns and differences among patients.
-- Investigating combined lifestyle and disease profiles.
-- Examining relationships between cardiovascular and brain health.
-
----
+-   Exploring patterns and differences among patients.
+-   Investigating combined lifestyle and disease profiles.
+-   Examining relationships between cardiovascular and brain health.
 
 ------------------------------------------------------------------------
 
@@ -77,7 +95,7 @@ To better understand mortality patterns among patients and indentify which chara
 
 ## Results 1: Exploration
 
-:::::::::::::: columns
+::::: columns
 ::: {.column width="30%"}
 **Distribution of categorical values**
 
@@ -89,6 +107,7 @@ To better understand mortality patterns among patients and indentify which chara
 
 ![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
 :::
+:::::
 
 ------------------------------------------------------------------------
 
@@ -161,31 +180,23 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 ## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
 
-## Which factors remain independently associated with mortality when modeled together?
+**Which factors remain independently associated with mortality when modeled together?**
 
-::::: columns
-::: {.column width="35%"}
-**Model**
+**Model:** Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age`, `sex`, comorbidities, smoking, `AAI`, `DSST`, and `log1p(volinf)`.
 
-Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age`, `sex`, comorbidities, smoking, `AAI`, `DSST`, and `log1p(volinf)`.
+::: {style="text-align: center;"}
+![](../results/09_analysis_5/adjusted_or_plot.png){style="max-height: 320px; width: auto;"}
+:::
 
 **Key findings**
 
--   **Higher odds (**$p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), and male sex (\~1.7).
+-   **Higher odds (**$p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), male sex (\~1.7).
 -   **Lower odds (**$p < 0.05$): Higher `AAI` and `DSST`.
 -   **Non-significant (**$p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
-:::
-
-::: {.column width="65%"}
-![](../results/09_analysis_5/adjusted_or_plot.png){width="95%"}
-:::
-:::::
 
 ------------------------------------------------------------------------
 
 ## Discussion: Biological Insights & Limitations
-
-------------------------------------------------------------------------
 
 -   **Biological insights:**
 
@@ -205,17 +216,18 @@ Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age
 
     -   Correlation analysis -\> had an exploratory scope, providing an initial overview of the correlation between the clinical variables rather than an in-depth analysis
 
--   **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
-
--   **References** *(used for understanding the biological context of the variables)*:
-
-    <https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
-
-    <https://pubmed.ncbi.nlm.nih.gov/27496932/>
-
-    <https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
-
--   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
-
 ------------------------------------------------------------------------
-::::::::::::::
+
+**Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+
+**References** *(used for understanding the biological context of the variables)*:
+
+```         
+<https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
+
+<https://pubmed.ncbi.nlm.nih.gov/27496932/>
+
+<https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
+```
+
+**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
