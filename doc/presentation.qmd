@@ -40,15 +40,13 @@ format:
 
 ## Methods: Data loading, cleaning and augmentation
 
-- Downloaded the data from url, processed and saved as tsv.
-- Converted the units to metric system.
-- Recoded invalid or non-informative responses as `NA`.
-- Removed irrelevant columns (-rownames, -ptid, -mridate)
-- Checked missing values in every column
-- Removed patients with missing information
-- Extracted information from two columns describing smoking to make new one:
-  'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
-  "current" - active smoker)
+-   Downloaded the data from url, processed and saved as tsv.
+-   Converted the units to metric system.
+-   Recoded invalid or non-informative responses as `NA`.
+-   Removed irrelevant columns (-rownames, -ptid, -mridate)
+-   Checked missing values in every column
+-   Removed patients with missing information
+-   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
 
 ------------------------------------------------------------------------
 
@@ -57,14 +55,14 @@ format:
 -   **Exploration (`04_describe`, `05_analysis_1`):**
 -   **Analysis 2 — PCA (`06_analysis_2`):**
 -   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
--   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):**
+-   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Exploring the correlation of cardiovascular and metabolic risk indicators with neurological markers of brain damage.
 -   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for mortality.
 
 ------------------------------------------------------------------------
 
 ## Results 1: Exploration
 
-::::: columns
+::::::::::::::::: columns
 ::: {.column width="30%"}
 **Distribution of categorical values**
 
@@ -76,12 +74,12 @@ format:
 
 ![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
 :::
+
 ------------------------------------------------------------------------
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
 ![Variance explained and AUC for death, per PC](../results/06_analysis_2/variance_explained+AUC.png){width="100%"}
 :::
@@ -89,12 +87,11 @@ format:
 ::: {.column width="50%"}
 ![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contribution_plot.png){width="100%"}
 :::
+:::::
 
-::::
-
-- PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
-- Diabetes: mortality 32% vs 15%, almost invisible to PCA
-- PCA never sees the outcome: next, a supervised approach
+-   PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
+-   Diabetes: mortality 32% vs 15%, almost invisible to PCA
+-   PCA never sees the outcome: next, a supervised approach
 
 ------------------------------------------------------------------------
 
@@ -127,6 +124,24 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 ## Results 4: Cardio–Brain Correlations & Stroke (`08_analysis_4`)
 
+::::: columns
+::: {.column width="40%"}
+![](../results/08_analysis_4/correlation_heatmap.png)
+
+-   Weak correlations among all variables (ρ = - 0.169 to + 0.206)
+
+-   `dsst` - `aai` -\> Highest positive correlation: a normal AAI (1.0-1.4) indicates good cerebral circulation -\> better cognitive performance, reflected by higher DSST scores
+:::
+
+::: {.column width="60%"}
+![](../results/08_analysis_4/stroke_event_rate_by_condition.png)
+
+-   Higher stroke percentages among individuals with existing health conditions
+
+-   People with congestive heart failure (chf) -\> highest rate of 26%
+:::
+:::::
+
 ------------------------------------------------------------------------
 
 ## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
@@ -157,8 +172,35 @@ Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age
 
 ------------------------------------------------------------------------
 
+-   **Biological insights:**
+
+    -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
+
+    -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
+
+    -   Possible correlations were observed between cardiovascular health and brain damage, as patients with more brain infarcts and lower cognitive performance tended to have poorer vascular health, suggesting a link between reduced blood circulation and brain injury.
+
+-   **Limitations:**
+
+    -   Small data set size, few deaths, small subgroups analysis -\> limited the reliability of the statistical estimations
+
+    -   PCA - unsupervised approach -\> identified patterns of variation rather than mortality predictors
+
+    -   Observational data -\> the results showed associations but not cause-effect relationships
+
+    -   Correlation analysis -\> had an exploratory scope, providing an initial overview of the correlation between the clinical variables rather than an in-depth analysis
+
 -   **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+
+-   **References** *(used for understanding the biological context of the variables)*:
+
+    <https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
+
+    <https://pubmed.ncbi.nlm.nih.gov/27496932/>
+
+    <https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
 
 -   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
 
 ------------------------------------------------------------------------
+:::::::::::::::::

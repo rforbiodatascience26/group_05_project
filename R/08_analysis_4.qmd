@@ -142,7 +142,7 @@ ggsave("../results/08_analysis_4/correlation_heatmap.png",
        dpi = 300)
 ```
 
-The heatmap shows that the correlations between the two sets of variables are weak, as their values have a range of -0.16884 - 0.20605 and the correlation is stronger with a value closer to +/- 1.
+The heatmap shows that the correlations between the two sets of variables are weak, as their values have a range from -0.16884 to + 0.20605 and the correlation is stronger with a value closer to +/- 1.
 
 Next, we focused our exploratory analysis on categorical variables, since spearman correlation coefficient provides only a limited understanding between them.
 
@@ -221,4 +221,4 @@ ggsave("../results/08_analysis_4/stroke_event_rate_by_condition.png",
        dpi = 300)
 ```
 
-The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 18-26% in people with one, with `chf` (congestive heart failure) representing the highest rate.
+The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 18-26% in people with one, with `chf` (congestive heart failure) representing the highest rate. This suggests that cardiac and metabolic conditions may be associated with a higher chance of having a stroke, which also agrees with the positive correlations in the heatmap. However, the goal of this analysis was to explore possible correlations between variables and not building a model to predict a stroke event. Finally, the percentages are not very precise as the number of people with a condition is small and the same people can have several conditions.
