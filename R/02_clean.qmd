@@ -23,7 +23,11 @@ unclean_data |>
 Change the metric system for weight to European
 ```{r}
 unclean_data <- unclean_data |>
-  mutate(weight = round(weight * 0.45359237, 1))
+  mutate(
+    weight = round(
+      weight * 0.45359237, 
+      1)
+    )
 ```
 
 Inspecting columns
@@ -34,7 +38,10 @@ names(unclean_data)
 Removing insignificant columns
 ```{r}
 unclean_data <- unclean_data |> 
-  select(-rownames, -ptid, -mridate)
+  select(
+    -rownames, 
+    -ptid, 
+    -mridate)
 ```
 
 Inspect race values
@@ -50,27 +57,21 @@ unclean_data <- unclean_data |>
   mutate(
     race = na_if(
       race,
-      "Subject did not identify as White, Black or Asian")
-    ) 
+      "Subject did not identify as White, Black or Asian")) 
 
 unclean_data |> 
   summarise(
     across(
       everything(),
-      ~sum(is.na(.x))
-    )
-  ) |> 
+      ~sum(is.na(.x)))) |> 
   pivot_longer(
     everything(),
     names_to = "column",
-    values_to = "n_missing"
-  ) |> 
+    values_to = "n_missing") |> 
   mutate(
     percent_missing = round(
       100 * n_missing / nrow(unclean_data),
-      1
-    )
-  )
+      1))
 
 ```
 
