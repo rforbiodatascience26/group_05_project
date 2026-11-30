@@ -148,13 +148,14 @@ p_auc <- pc_summary |>
        y = "AUC") +
   theme_minimal(base_size = 11)
 
-p_var / p_auc
+var_exp_auc <- p_var / p_auc
+var_exp_auc
 
 ggsave(
-  "../results/06_analysis_2/variance_explained+AUC.png",
-  pca_plot,
-  width = 20,
-  height = 15,
+  "../results/06_analysis_2/var_exp_auc.png",
+  var_exp_auc,
+  width = 10,
+  height = 7,
   dpi = 300
 )
 ```
@@ -196,10 +197,10 @@ contr_plot <- contrib |>
 contr_plot
 
 ggsave(
-  "../results/06_analysis_2/contribution_plot.png",
-  pca_plot,
-  width = 20,
-  height = 15,
+  "../results/06_analysis_2/contr_plot.png",
+  contr_plot,
+  width = 10,
+  height = 7,
   dpi = 300
 )
 ```

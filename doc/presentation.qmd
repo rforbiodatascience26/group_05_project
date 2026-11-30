@@ -87,7 +87,7 @@ To better understand mortality patterns among patients and identify which charac
 ## Methods: Analytical Workflow
 
 -   **Exploration (`04_describe`, `05_analysis_1`):**
--   **Analysis 2 — PCA (`06_analysis_2`):**
+-   **Analysis 2 — PCA (`06_analysis_2`):** Unsupervised look at the structure of 29 variables, then each component and each variable checked against death.
 -   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
 -   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Exploring the correlation of cardiovascular and metabolic risk indicators with neurological markers of brain damage.
 -   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for mortality.
@@ -114,19 +114,26 @@ To better understand mortality patterns among patients and identify which charac
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
+
+**Method:** PCA (prcomp, centred and scaled) on 29 variables from 673 patients, fitted without death; death used only afterwards, to evaluate each component and each variable.
+
 ::::: columns
 ::: {.column width="50%"}
-![Variance explained and AUC for death, per PC](../results/06_analysis_2/variance_explained+AUC.png){width="100%"}
+![Variance explained and AUC for death, per PC](../results/06_analysis_2/var_exp_auc.png){width="100%"}
 :::
 
 ::: {.column width="50%"}
-![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contribution_plot.png){width="100%"}
+![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contr_plot.png){width="100%"}
 :::
 :::::
 
 -   PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
--   Diabetes: mortality 32% vs 15%, almost invisible to PCA
+-   Variables most associated with death are not always those that dominate PC1 and PC2
 -   PCA never sees the outcome: next, a supervised approach
+
+::: {.footer}
+Exploratory: AUCs computed on all 110 deaths, without validation.
+:::
 
 ------------------------------------------------------------------------
 
