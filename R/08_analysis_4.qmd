@@ -183,7 +183,7 @@ bar_plot <- cor_data_aug |>
            condition) |> 
   summarise(stroke_rate = mean(stroke_event),
             .groups = "drop")|>
-  mutate(stroke_per = round(stroke_rate * 100)) |> 
+  mutate(stroke_per = round(stroke_rate * 100,1)) |> 
   
   ggplot(aes(x = factor(condition),
              y = stroke_rate,
@@ -221,4 +221,4 @@ ggsave("../results/08_analysis_4/stroke_event_rate_by_condition.png",
        dpi = 300)
 ```
 
-The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 18-26% in people with one, with `chf` (congestive heart failure) representing the highest rate. This suggests that cardiac and metabolic conditions may be associated with a higher chance of having a stroke, which also agrees with the positive correlations in the heatmap. However, the goal of this analysis was to explore possible correlations between variables and not building a model to predict a stroke event. Finally, the percentages are not very precise as the number of people with a condition is small and the same people can have several conditions.
+The bar plot showed that the stroke percentage was about 8-9% in people without a condition and about 20-26% in people with one, with `chf` (congestive heart failure) representing the highest rate. This suggests that cardiac and metabolic conditions may be associated with a higher chance of having a stroke, which also agrees with the positive correlations in the heatmap. However, the goal of this analysis was to explore possible correlations between variables and not building a model to predict a stroke event. Finally, the percentages are not very precise as the number of people with a condition is small and the same people can have several conditions.
