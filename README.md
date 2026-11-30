@@ -8,7 +8,7 @@
 * Seimeni Maria (Student ID: s263494) - GitHub Username: `@MariaS2634`
 
 ## Presentation Link
-https://github.com/rforbiodatascience26/group_05_project/blob/main/doc/presentation.html
+https://raw.githack.com/rforbiodatascience26/group_05_project/main/doc/presentation.html
 
 ## Data Retrieval
 This project utilizes the MRI Cardiovascular and Brain MRI dataset 
