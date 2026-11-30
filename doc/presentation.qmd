@@ -36,6 +36,21 @@ format:
 
 ## Research Questions & Aim
 
+**Research question**
+
+How are cardiovascular and metabolic conditions, lifestyle factors
+and brain health markers associated with mortality among individuals?
+
+**Aim**
+
+To better understand mortality patterns among patients and indentify which characteristics are the most strongly associated with it, focusing on:
+
+- Exploring patterns and differences among patients.
+- Investigating combined lifestyle and disease profiles.
+- Examining relationships between cardiovascular and brain health.
+
+---
+
 ------------------------------------------------------------------------
 
 ## Methods: Data loading, cleaning and augmentation
@@ -62,7 +77,7 @@ format:
 
 ## Results 1: Exploration
 
-::::::::::::::::: columns
+:::::::::::::: columns
 ::: {.column width="30%"}
 **Distribution of categorical values**
 
@@ -203,4 +218,4 @@ Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age
 -   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
 
 ------------------------------------------------------------------------
-:::::::::::::::::
+::::::::::::::
