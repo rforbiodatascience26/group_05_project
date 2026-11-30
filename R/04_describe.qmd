@@ -9,6 +9,7 @@ editor:
 ---
 
 Library
+
 ```{r}
 library("tidyverse")
 library("ggplot2")
@@ -17,11 +18,13 @@ library("patchwork")
 ```
 
 Load the clean and augmented data
+
 ```{r}
 clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 ```
 
 Find binary variables and turn them into categorical
+
 ```{r}
 clean_data <- clean_data |> 
   mutate(
@@ -41,8 +44,8 @@ clean_data <- clean_data |>
       labels = c("no", "yes")))
 ```
 
-
 Identify numeric and categorical columns
+
 ```{r}
 numeric_cols <- clean_data |> 
   select(where(is.numeric)) |> 
@@ -54,6 +57,7 @@ categorical_cols <- clean_data |>
 ```
 
 Histograms for numeric columns
+
 ```{r}
 walk(numeric_cols, function(col) {
   clean_data |> 
@@ -74,8 +78,8 @@ walk(numeric_cols, function(col) {
     height = 5)})
 ```
 
-
 Bar charts for categorical columns
+
 ```{r}
 walk(categorical_cols, function(col) {
   clean_data |> 
@@ -97,6 +101,7 @@ walk(categorical_cols, function(col) {
 ```
 
 Combine all numeric plots into one large figure
+
 ```{r}
 plots <- numeric_cols |> 
   map(function(col) {
@@ -129,6 +134,7 @@ ggsave(
 ```
 
 Combine all categorical variables into one plot
+
 ```{r}
 plots <- categorical_cols |> 
   map(function(col) {
@@ -164,4 +170,3 @@ ggsave(
   height = 15,
   dpi = 300)
 ```
-

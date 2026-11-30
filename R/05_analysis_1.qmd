@@ -9,6 +9,7 @@ editor:
 ---
 
 Library
+
 ```{r}
 library("tidyverse")
 library("ggplot2")
@@ -19,11 +20,13 @@ library("patchwork")
 ```
 
 Load the clean and augmented data
+
 ```{r}
 clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 ```
 
 Look into 'death' variable
+
 ```{r}
 death_table <- clean_data |> 
   count(death) 
@@ -47,6 +50,7 @@ ggsave(
 ```
 
 Find binary variables and turn them into categorical
+
 ```{r}
 clean_data <- clean_data |> 
   mutate(
@@ -62,6 +66,7 @@ clean_data <- clean_data |>
 ```
 
 Categorical values
+
 ```{r}
 categorical_cols <- clean_data |> 
   select(where(is.character) | where(is.factor)) |> 
@@ -106,6 +111,7 @@ ggsave(
 ```
 
 CH2 test
+
 ```{r}
 table(clean_data$chf, clean_data$death) |>
   chisq.test()
@@ -120,6 +126,7 @@ table(clean_data$diabetes, clean_data$death) |>
 ```
 
 Numeric values
+
 ```{r}
 numeric_cols <- clean_data |> 
   select(where(is.numeric), -death) |> 
@@ -162,4 +169,3 @@ ggsave(
   height = 15,
   dpi = 300)
 ```
-
