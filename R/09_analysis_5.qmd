@@ -1,8 +1,10 @@
 ---
 title: "09_analysis_5"
-format: html
-editor: 
-  markdown: 
+format:
+  html:
+    embed-resources: true
+editor:
+  markdown:
     wrap: 80
 ---
 
