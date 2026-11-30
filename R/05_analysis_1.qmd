@@ -40,8 +40,8 @@ death_table <- tableGrob(death_table)
 ggsave(
   "../results/05_analysis_1/death_variable_table.png",
   death_table,
-  width = 40,
-  height = 30,
+  width = 10,
+  height = 8,
   dpi = 300
 )
 ```
@@ -122,7 +122,7 @@ table(clean_data$diabetes, clean_data$death) |>
 Numeric values
 ```{r}
 numeric_cols <- clean_data |> 
-  select(where(is.numeric)) |> 
+  select(where(is.numeric), -death) |> 
   names()
 
 plots <- numeric_cols |> 

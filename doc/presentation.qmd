@@ -80,7 +80,9 @@ To better understand mortality patterns among patients and identify which charac
 -   Removed irrelevant columns (-rownames, -ptid, -mridate)
 -   Checked missing values in every column
 -   Removed patients with missing information
--   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
+-   Extracted information from two columns describing smoking to make new one: 
+    'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
+    "current" - active smoker)
 
 ------------------------------------------------------------------------
 
@@ -101,12 +103,20 @@ To better understand mortality patterns among patients and identify which charac
 **Distribution of categorical values**
 
 ![](../results/04_describe/Character_variables_plot.png){width="100%"}
+
+**Death by categorical values**
+
+![](../results/05_analysis_1/death_by_categorical_variables.png){width="100%"}
 :::
 
 ::: {.column width="70%"}
 **Distribution of numerical variables**
 
 ![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
+
+**Death by numerical values**
+
+![](../results/05_analysis_1/death_by_numerical_variables.png){width="100%"}
 :::
 :::::
 
