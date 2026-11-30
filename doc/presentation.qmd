@@ -130,7 +130,7 @@ To better understand mortality patterns among patients and identify which charac
 
 ------------------------------------------------------------------------
 
-## Results 3: Lifestyle factors, pre-existing illnesses and mortality
+## Results 3: Lifestyle factors, pre-existing illnesses and mortality (`07_analysis_3`)
 
 ::::: columns
 ::: {.column width="40%"}
@@ -157,10 +157,10 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 ------------------------------------------------------------------------
 
-## Results 4: Cardio–Brain Correlations & Stroke (`08_analysis_4`)
+## Results 4: Cardio–Brain Correlations & Stroke association (`08_analysis_4`)
 
 ::::: columns
-::: {.column width="40%"}
+::: {.column width="50%"}
 ![](../results/08_analysis_4/correlation_heatmap.png)
 
 -   Weak correlations among all variables (ρ = - 0.169 to + 0.206)
@@ -168,7 +168,7 @@ Lifestyle profiles were significantly associated with mortality among patients w
 -   `dsst` - `aai` -\> Highest positive correlation: a normal AAI (1.0-1.4) indicates good cerebral circulation -\> better cognitive performance, reflected by higher DSST scores
 :::
 
-::: {.column width="60%"}
+::: {.column width="50%"}
 ![](../results/08_analysis_4/stroke_event_rate_by_condition.png)
 
 -   Higher stroke percentages among individuals with existing health conditions
