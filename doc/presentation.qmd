@@ -66,7 +66,8 @@ How are cardiovascular and metabolic conditions, lifestyle factors and brain hea
 To better understand mortality patterns among patients and identify which characteristics are the most strongly associated with it, focusing on:
 
 -   Exploring patterns and differences among patients.
--   Investigating combined lifestyle and disease profiles.
+-   Investigating how lifestyle factors and pre-existing illnesses
+  together relate to mortality.
 -   Examining relationships between cardiovascular and brain health.
 
 ------------------------------------------------------------------------
