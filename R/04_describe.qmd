@@ -1,6 +1,11 @@
 ---
 title: "04_describe"
-format: html
+format: 
+  html:
+    embed-resources: true
+editor:
+  markdown:
+    wrap: 80
 ---
 
 Library
@@ -23,23 +28,17 @@ clean_data <- clean_data |>
     diabetes = factor(
       diabetes,
       levels = c(0, 1),
-      labels = c("no", "yes")
-    )
-  ) |> 
+      labels = c("no", "yes"))) |> 
   mutate(
     chf = factor(
       chf,
       levels = c(0, 1),
-      labels = c("0", "1")
-    )
-  ) |> 
+      labels = c("0", "1"))) |> 
   mutate(
     death = factor(
       death,
       levels = c(0, 1),
-      labels = c("no", "yes")
-    )
-  )
+      labels = c("no", "yes")))
 ```
 
 
@@ -62,21 +61,17 @@ walk(numeric_cols, function(col) {
     geom_histogram(
       bins = 30,
       fill = "steelblue",
-      color = "white"
-    ) +
+      color = "white") +
     labs(
       title = paste("Distribution of", col),
       x = col,
-      y = "Number of participants"
-    ) +
+      y = "Number of participants") +
     theme_minimal()
   
   ggsave(
     filename = file.path("../results/04_describe/", paste0("hist_", col, ".png")),
     width = 7,
-    height = 5
-  )
-})
+    height = 5)})
 ```
 
 
@@ -87,22 +82,18 @@ walk(categorical_cols, function(col) {
     ggplot(aes(x = .data[[col]])) +
     geom_bar(
       fill = "steelblue",
-      color = "white"
-    ) +
+      color = "white") +
     labs(
       title = paste("Distribution of", col),
       x = col,
-      y = "Number of patients"
-    ) +
+      y = "Number of patients") +
     theme_minimal() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
   
   ggsave(
     filename = file.path("../results/04_describe/", paste0("bar_", col, ".png")),
     width = 7,
-    height = 5
-  )
-})
+    height = 5)})
 ```
 
 Combine all numeric plots into one large figure
@@ -113,23 +104,19 @@ plots <- numeric_cols |>
       geom_histogram(
         bins = 30,
         fill = "steelblue",
-        color = "white"
-      ) +
+        color = "white") +
       labs(
         title = col,
         x = NULL,
         y = "Count"
       ) +
-      theme_minimal(base_size = 10)
-  })
+      theme_minimal(base_size = 10)})
 
 combined_plot <- wrap_plots(plots, ncol = 3) +
   plot_annotation(
     title = "Distributions of numeric variables",
     theme = theme(
-      plot.title = element_text(size = 18, face = "bold")
-    )
-  )
+      plot.title = element_text(size = 18, face = "bold")))
 
 combined_plot
 
@@ -138,8 +125,7 @@ ggsave(
   combined_plot,
   width = 20,
   height = 15,
-  dpi = 300
-)
+  dpi = 300)
 ```
 
 Combine all categorical variables into one plot
@@ -151,30 +137,23 @@ plots <- categorical_cols |>
       ggplot(aes(x = .data[[col]], y = n)) +
       geom_col(
         fill = "steelblue",
-        color = "white"
-      ) +
+        color = "white") +
       labs(
         title = col,
         x = NULL,
-        y = "Count"
-      ) +
+        y = "Count") +
       theme_minimal(base_size = 10) +
       theme(
         axis.text.x = element_text(
           angle = 45,
           hjust = 1,
-          size = 8
-        )
-      )
-  })
+          size = 8))})
 
 combined_plot <- wrap_plots(plots, ncol = 3) +
   plot_annotation(
     title = "Distributions of categorical variables",
     theme = theme(
-      plot.title = element_text(size = 18, face = "bold")
-    )
-  )
+      plot.title = element_text(size = 18, face = "bold")))
 
 combined_plot
 
@@ -183,7 +162,6 @@ ggsave(
   combined_plot,
   width = 20,
   height = 15,
-  dpi = 300
-)
+  dpi = 300)
 ```
 

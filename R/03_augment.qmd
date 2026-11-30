@@ -1,6 +1,11 @@
 ---
 title: "03_describe"
-format: html
+format: 
+  html:
+    embed-resources: true
+editor:
+  markdown:
+    wrap: 80
 ---
 
 Library
