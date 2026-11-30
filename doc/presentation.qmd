@@ -36,19 +36,32 @@ format:
 
 ## Research Questions & Aim
 
+**Research question**
+
+How are cardiovascular and metabolic conditions, lifestyle factors
+and brain health markers associated with mortality among individuals?
+
+**Aim**
+
+To better understand mortality patterns among patients and indentify which characteristics are the most strongly associated with it, focusing on:
+
+- Exploring patterns and differences among patients.
+- Investigating combined lifestyle and disease profiles.
+- Examining relationships between cardiovascular and brain health.
+
+---
+
 ------------------------------------------------------------------------
 
 ## Methods: Data loading, cleaning and augmentation
 
-- Downloaded the data from url, processed and saved as tsv.
-- Converted the units to metric system.
-- Recoded invalid or non-informative responses as `NA`.
-- Removed irrelevant columns (-rownames, -ptid, -mridate)
-- Checked missing values in every column
-- Removed patients with missing information
-- Extracted information from two columns describing smoking to make new one:
-  'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
-  "current" - active smoker)
+-   Downloaded the data from url, processed and saved as tsv.
+-   Converted the units to metric system.
+-   Recoded invalid or non-informative responses as `NA`.
+-   Removed irrelevant columns (-rownames, -ptid, -mridate)
+-   Checked missing values in every column
+-   Removed patients with missing information
+-   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
 
 ------------------------------------------------------------------------
 
@@ -64,7 +77,7 @@ format:
 
 ## Results 1: Exploration
 
-::::: columns
+:::::::::::::: columns
 ::: {.column width="30%"}
 **Distribution of categorical values**
 
@@ -76,12 +89,12 @@ format:
 
 ![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
 :::
+
 ------------------------------------------------------------------------
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
-:::: {.columns}
-
+::::: columns
 ::: {.column width="50%"}
 ![Variance explained and AUC for death, per PC](../results/06_analysis_2/variance_explained+AUC.png){width="100%"}
 :::
@@ -89,12 +102,11 @@ format:
 ::: {.column width="50%"}
 ![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contribution_plot.png){width="100%"}
 :::
+:::::
 
-::::
-
-- PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
-- Diabetes: mortality 32% vs 15%, almost invisible to PCA
-- PCA never sees the outcome: next, a supervised approach
+-   PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
+-   Diabetes: mortality 32% vs 15%, almost invisible to PCA
+-   PCA never sees the outcome: next, a supervised approach
 
 ------------------------------------------------------------------------
 
@@ -162,3 +174,4 @@ Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age
 -   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
 
 ------------------------------------------------------------------------
+::::::::::::::
