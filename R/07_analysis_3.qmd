@@ -1,11 +1,19 @@
 ---
 title: "07_analysis_3"
-format: html
-editor_options: 
-  chunk_output_type: inline
+format:
+  html:
+    embed-resources: true
+editor:
+  markdown:
+    wrap: 80
 ---
 
-Following the PCA analysis, which suggested that some clinically relevant variables were not strongly represented by the main principal components, this analysis aimed to investigate the relationship between lifestyle factors, preexisting illnesses and mortality. How are lifestyle factors and pre-existing illnesses, individually and in combination, associated with mortality among patients?
+Following the PCA analysis, which suggested that some clinically relevant
+variables were not strongly represented by the main principal components, this
+analysis aimed to investigate the relationship between lifestyle factors,
+preexisting illnesses and mortality. How are lifestyle factors and pre-existing
+illnesses, individually and in combination, associated with mortality among
+patients?
 
 Loading library:
 
@@ -21,11 +29,8 @@ Load clean data:
 clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 ```
 
-```{r}
-view(clean_data)
-```
-
-Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, stroke, diabetes):
+Preparing lifestyle and illness variables (death, smoking, alcohol consumption,
+physical activity, coronary heart disease, congestive heart failure, diabetes):
 
 ```{r}
 lifestyle_data <- clean_data |> 
@@ -52,7 +57,7 @@ lifestyle_data <- clean_data |>
     chd = if_else(chd > 0, "Coronary heart disease (CHD)", "No CHD")
   )
 
-view(lifestyle_data)
+lifestyle_data
 ```
 
 Checking if we have missing values in lifestyle data:
@@ -64,7 +69,7 @@ lifestyle_data |>
   count()
 ```
 
-We can see that as original dataset contains 673 values, there are no missing values
+We can see that clean dataset contains 673 values, there are no missing values.
 
 Calculating mortality percentage:
 
@@ -89,7 +94,7 @@ mortality_summary <- lifestyle_data |>
   ) |> 
   select(variable, category, total_patients, number_deaths, percentage_death)
 
-view(mortality_summary)
+mortality_summary
 ```
 
 Visualizing all characteristics by mortality percentage:
@@ -148,7 +153,8 @@ top5_characteristics <- mortality_summary |>
 top5_characteristics
 ```
 
-Visualizing top5 characteristics in the graph. Top two characteristics are marked in red:
+Visualizing top5 characteristics in the graph. Top two characteristics are
+marked in red:
 
 ```{r}
 top5_plot <- top5_characteristics |>
@@ -192,7 +198,15 @@ ggsave(
 )
 ```
 
-Patients with CHF and diabetes showed high mortality percentages of 40% and 31.8%, respectively. Although smoking alone was not previously found to be statistically significantly associated with mortality, investigating lifestyle characteristics together with pre-existing illnesses may show additional mortality patterns. From a biological perspective, smoking and physical inactivity may contribute to cardiovascular complications and impaired metabolic regulation. Based on this we wanted to find out if the combination of pre-existing illnesses and lifestyle factors (smoking and diabetes) is associated with higher mortality.
+Patients with CHF and diabetes showed high mortality percentages of 40% and
+31.8%, respectively. Although smoking alone was not previously found to be
+statistically significantly associated with mortality, investigating lifestyle
+characteristics together with pre-existing illnesses may show additional
+mortality patterns. From a biological perspective, smoking and physical
+inactivity may contribute to cardiovascular complications and impaired metabolic
+regulation. Based on this we wanted to find out if the combination of
+pre-existing illnesses and lifestyle factors (smoking and physical inactivity)
+is associated with higher mortality.
 
 Selecting only patients with CHF and dividing it into four lifestyle groups:
 
@@ -218,7 +232,8 @@ chf_summary <- lifestyle_data |>
 chf_summary
 ```
 
-Selecting only patients with diabetes and dividing it into four lifestyle groups:
+Selecting only patients with diabetes and dividing it into four lifestyle
+groups:
 
 ```{r}
 diabetes_summary <- lifestyle_data |>
@@ -329,11 +344,14 @@ ggsave(
 )
 ```
 
-Next step - determine whether there is statistically significant association between lifestyle profiles and mortality outcomes:
+Next step - determine whether there is statistically significant association
+between lifestyle profiles and mortality outcomes:
 
-H0: There is no association between lifestyle profiles and mortality among patients with CHF.
+H0: There is no association between lifestyle profiles and mortality among
+patients with CHF.
 
-H1: There is an association between lifestyle profiles and mortality among patients with CHF.
+H1: There is an association between lifestyle profiles and mortality among
+patients with CHF.
 
 ```{r}
 chf_test <- lifestyle_data |>
@@ -349,13 +367,19 @@ chf_test |>
   fisher.test()
 ```
 
-Although patients with CHF had the highest overall mortality percentage (40%), differences in mortality across smoking and physical activity profiles were not statistically significant as obtained p-value is greater than 0.05. There is insufficient statistical evidence that the combined smoking and physical activity profiles are associated with mortality among CHF patients.
+Although patients with CHF had the highest overall mortality percentage (40%),
+differences in mortality across smoking and physical activity profiles were not
+statistically significant as obtained p-value is greater than 0.05. There is
+insufficient statistical evidence that the combined smoking and physical
+activity profiles are associated with mortality among CHF patients.
 
 Next step - perform statistical analysis for diabetes data:
 
-H0: There is no association between lifestyle profiles and mortality among patients with diabetes.
+H0: There is no association between lifestyle profiles and mortality among
+patients with diabetes.
 
-H1: There is an association between lifestyle profiles and mortality among patients with diabetes.
+H1: There is an association between lifestyle profiles and mortality among
+patients with diabetes.
 
 ```{r}
 diabetes_test <- lifestyle_data |>
@@ -371,6 +395,17 @@ diabetes_test |>
   fisher.test()
 ```
 
-Since the p-value is smaller than 0.05, we reject the null hypothesis. This suggests that mortality differs across lifestyle profiles among patients with diabetes.
+Since the p-value is smaller than 0.05, we reject the null hypothesis. This
+suggests that mortality differs across lifestyle profiles among patients with
+diabetes.
 
-The analysis demonstrated that patients with CHF and diabetes had high mortality percentages of 40% and 31.8%, respectively. Fisher's exact test revealed a statistically significant association between combined smoking and physical activity profiles and mortality among patients with diabetes (p = 0.01782), whereas no significant association was found among patients with CHF (p = 0.7729). These findings highlight the importance of investigating lifestyle factors alongside pre-existing illnesses to better understand mortality patterns. However, small patient groups and potential confounding factors limit the interpretation of these results, and no causal relationship can be established.
+The analysis demonstrated that patients with CHF and diabetes had high mortality
+percentages of 40% and 31.8%, respectively. Fisher's exact test revealed a
+statistically significant association between combined smoking and physical
+activity profiles and mortality among patients with diabetes (p = 0.01782),
+whereas no significant association was found among patients with CHF (p =
+0.7729). These findings highlight the importance of investigating lifestyle
+factors alongside pre-existing illnesses to better understand mortality
+patterns. However, small patient groups and potential confounding factors limit
+the interpretation of these results, and no causal relationship can be
+established.

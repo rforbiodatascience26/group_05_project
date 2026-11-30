@@ -32,32 +32,64 @@ format:
 :::
 :::::
 
+```{=html}
+<style>
+.reveal {
+  font-size: 22px;
+}
+
+.reveal h2 {
+  font-size: 1.55em;
+  margin-bottom: 0.45em;
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.reveal .slides section img {
+  max-height: 360px;
+  width: auto;
+  object-fit: contain;
+}
+</style>
+```
+
 ------------------------------------------------------------------------
 
 ## Research Questions & Aim
+
+**Research question**
+
+How are cardiovascular and metabolic conditions, lifestyle factors and brain health markers associated with mortality among individuals?
+
+**Aim**
+
+To better understand mortality patterns among patients and identify which characteristics are the most strongly associated with it, focusing on:
+
+-   Exploring patterns and differences among patients.
+-   Investigating how lifestyle factors and pre-existing illnesses
+  together relate to mortality.
+-   Examining relationships between cardiovascular and brain health.
 
 ------------------------------------------------------------------------
 
 ## Methods: Data loading, cleaning and augmentation
 
-- Downloaded the data from url, processed and saved as tsv.
-- Converted the units to metric system.
-- Recoded invalid or non-informative responses as `NA`.
-- Removed irrelevant columns (-rownames, -ptid, -mridate)
-- Checked missing values in every column
-- Removed patients with missing information
-- Extracted information from two columns describing smoking to make new one:
-  'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
-  "current" - active smoker)
+-   Downloaded the data from url, processed and saved as tsv.
+-   Converted the units to metric system.
+-   Recoded invalid or non-informative responses as `NA`.
+-   Removed irrelevant columns (-rownames, -ptid, -mridate)
+-   Checked missing values in every column
+-   Removed patients with missing information
+-   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
 
 ------------------------------------------------------------------------
 
 ## Methods: Analytical Workflow
 
 -   **Exploration (`04_describe`, `05_analysis_1`):**
--   **Analysis 2 — PCA (`06_analysis_2`):**
+-   **Analysis 2 — PCA (`06_analysis_2`):** Unsupervised look at the structure of 29 variables, then each component and each variable checked against death.
 -   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
--   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):**
+-   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Exploring the correlation of cardiovascular and metabolic risk indicators with neurological markers of brain damage.
 -   **Analysis 5 — Adjusted Regression (`09_analysis_5`):** Multivariable binomial GLM (`glm`) estimating adjusted odds ratios (95% CI) for mortality.
 
 ------------------------------------------------------------------------
@@ -76,13 +108,36 @@ format:
 
 ![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
 :::
+:::::
+
 ------------------------------------------------------------------------
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
+
+**Method:** PCA (prcomp, centred and scaled) on 29 variables from 673 patients, fitted without death; death used only afterwards, to evaluate each component and each variable.
+
+::::: columns
+::: {.column width="50%"}
+![Variance explained and AUC for death, per PC](../results/06_analysis_2/var_exp_auc.png){width="100%"}
+:::
+
+::: {.column width="50%"}
+![Weight on PC1 and PC2 vs correlation with death](../results/06_analysis_2/contr_plot.png){width="100%"}
+:::
+:::::
+
+-   PC1 is the largest but barely related to death (AUC 0.59); PC2 is the only clear one (AUC 0.75)
+-   Variables most associated with death are not always those that dominate PC1 and PC2
+-   PCA never sees the outcome: next, a supervised approach
+
+::: {.footer}
+Exploratory: AUCs computed on all 110 deaths, without validation.
+:::
+
 ------------------------------------------------------------------------
 
-## Results 3: Lifestyle factors, pre-existing illnesses and mortality
+## Results 3: Lifestyle factors, pre-existing illnesses and mortality (`07_analysis_3`)
 
 ::::: columns
 ::: {.column width="40%"}
@@ -109,40 +164,80 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 ------------------------------------------------------------------------
 
-## Results 4: Cardio–Brain Correlations & Stroke (`08_analysis_4`)
-
-------------------------------------------------------------------------
-
-## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
-
-## Which factors remain independently associated with mortality when modeled together?
+## Results 4: Cardio–Brain Correlations & Stroke association (`08_analysis_4`)
 
 ::::: columns
-::: {.column width="35%"}
-**Model**
+::: {.column width="50%"}
+![](../results/08_analysis_4/correlation_heatmap.png)
 
-Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age`, `sex`, comorbidities, smoking, `AAI`, `DSST`, and `log1p(volinf)`.
+-   Weak correlations among all variables (ρ = - 0.169 to + 0.206)
 
-**Key findings**
-
--   **Higher odds (**$p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), and male sex (\~1.7).
--   **Lower odds (**$p < 0.05$): Higher `AAI` and `DSST`.
--   **Non-significant (**$p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
+-   `dsst` - `aai` -\> Highest positive correlation: a normal AAI (1.0-1.4) indicates good cerebral circulation -\> better cognitive performance, reflected by higher DSST scores
 :::
 
-::: {.column width="65%"}
-![](../results/09_analysis_5/adjusted_or_plot.png){width="95%"}
+::: {.column width="50%"}
+![](../results/08_analysis_4/stroke_event_rate_by_condition.png)
+
+-   Higher stroke percentages among individuals with existing health conditions
+
+-   People with congestive heart failure (chf) -\> highest rate of 26%
 :::
 :::::
 
 ------------------------------------------------------------------------
 
+## Results 5: Multivariable Adjusted Mortality (`09_analysis_5`)
+
+**Which factors remain independently associated with mortality when modeled together?**
+
+**Model:** Multivariable binomial logistic regression (`glm`) on `death` adjusting for `age`, `sex`, comorbidities, smoking, `AAI`, `DSST`, and `log1p(volinf)`.
+
+::: {style="text-align: center;"}
+![](../results/09_analysis_5/adjusted_or_plot.png){style="max-height: 320px; width: auto;"}
+:::
+
+**Key findings**
+
+-   **Higher odds** ($p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), male sex (\~1.7).
+-   **Lower odds** ($p < 0.05$): Higher `AAI` and `DSST`.
+-   **Non-significant** ($p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
+
+------------------------------------------------------------------------
+
 ## Discussion: Biological Insights & Limitations
 
+-   **Biological insights:**
+
+    -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
+    
+    -Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
+
+    -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
+
+    -   Possible correlations were observed between cardiovascular health and brain damage, as patients with more brain infarcts and lower cognitive performance tended to have poorer vascular health, suggesting a link between reduced blood circulation and brain injury.
+
+-   **Limitations:**
+
+    -   Small data set size, few deaths, small subgroups analysis -\> limited the reliability of the statistical estimations
+
+    -   PCA - unsupervised approach -\> identified patterns of variation rather than mortality predictors
+
+    -   Observational data -\> the results showed associations but not cause-effect relationships
+
+    -   Correlation analysis -\> had an exploratory scope, providing an initial overview of the correlation between the clinical variables rather than an in-depth analysis
+
 ------------------------------------------------------------------------
 
--   **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+**Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
 
--   **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
+**References** *(used for understanding the biological context of the variables)*:
 
-------------------------------------------------------------------------
+```         
+<https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
+
+<https://pubmed.ncbi.nlm.nih.gov/27496932/>
+
+<https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
+```
+
+**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
