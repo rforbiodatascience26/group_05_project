@@ -73,13 +73,27 @@ To better understand mortality patterns among patients and identify which charac
 
 ## Methods: Data loading, cleaning and augmentation
 
--   Downloaded the data from url, processed and saved as tsv.
--   Converted the units to metric system.
--   Recoded invalid or non-informative responses as `NA`.
--   Removed irrelevant columns (-rownames, -ptid, -mridate)
--   Checked missing values in every column
--   Removed patients with missing information
--   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
+::: {.centered}
+**Import**  
+Downloaded the data from url, processed and saved as tsv.
+↓
+
+**Clean**  
+Converted the units to metric system.
+Recoded invalid or non-informative responses as `NA`.
+Removed irrelevant columns (-rownames, -ptid, -mridate)
+Checked missing values in every column.
+Removed patients with missing information.
+↓
+
+**Augment**  
+Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
+↓
+
+**Describe**
+Looked into distributions of all variables.
+
+:::
 
 ------------------------------------------------------------------------
 
@@ -95,11 +109,12 @@ To better understand mortality patterns among patients and identify which charac
 
 ## Results 1: Exploration
 
+Variables were classified as categorical or numerical. 
+**Categorical variables:** death rates compared across categories using bar charts.
+**Numerical variables:** distributions compared by death status using boxplots.
+
 ::::: columns
 ::: {.column width="30%"}
-**Distribution of categorical values**
-
-![](../results/04_describe/Character_variables_plot.png){width="100%"}
 
 **Death by categorical values**
 
@@ -107,13 +122,10 @@ To better understand mortality patterns among patients and identify which charac
 :::
 
 ::: {.column width="70%"}
-**Distribution of numerical variables**
-
-![](../results/04_describe/Numeric_variables_plot.png){width="100%"}
 
 **Death by numerical values**
 
-![](../results/05_analysis_1/death_by_numerical_variables.png){width="100%"}
+![](../results/05_analysis_1/numeric_variables_by_death.png){width="100%"}
 :::
 :::::
 
