@@ -74,27 +74,27 @@ To better understand mortality patterns among patients and identify which charac
 ## Methods: Data loading, cleaning and augmentation
 
 ::: centered
-**Import**
-Downloaded the data from URL, processed and saved as TSV.
+**Import**  
+Downloaded the data from URL, processed and saved as TSV.  
 
 ↓
 
-**Clean**
-Converted the units to metric system. 
-Recoded invalid or non-informative responses as `NA`. 
-Removed irrelevant columns (-rownames, -ptid, -mridate). 
-Checked missing values in every column. 
-Removed patients with missing information. 
+**Clean**  
+Converted the units to metric system.   
+Recoded invalid or non-informative responses as `NA`.  
+Removed irrelevant columns (-rownames, -ptid, -mridate).  
+Checked missing values in every column.  
+Removed patients with missing information.   
 
 ↓
 
-**Augment**
-Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
+**Augment**  
+Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)  
 
 ↓
 
-**Describe**
-Looked into distributions of all variables.
+**Describe**  
+Looked into distributions of all variables.  
 
 :::
 
