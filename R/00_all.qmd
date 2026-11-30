@@ -1,3 +1,43 @@
+# Master document
+
+This master document includes and runs the full analysis pipeline in sequence.
+
+## 1. Data Loading
+
+{{< include 01_load.qmd >}}
+
+## 2. Data Cleaning
+
+{{< include 02_clean.qmd >}}
+
+## 3. Data Augmentation
+
+{{< include 03_augment.qmd >}}
+
+## 4. Data Description
+
+{{< include 04_describe.qmd >}}
+
+## 5. Analysis 1: Exploratory Overview
+
+{{< include 05_analysis_1.qmd >}}
+
+## 6. Analysis 2: Principal Component Analysis (PCA)
+
+{{< include 06_analysis_2.qmd >}}
+
+## 7. Analysis 3: Stratified Lifestyle Risk
+
+{{< include 07_analysis_3.qmd >}}
+
+## 8. Analysis 4: Cardio-Brain Correlation
+
+{{< include 08_analysis_4.qmd >}}
+
+## 9. Analysis 5: Adjusted Regression
+
+{{< include 09_analysis_5.qmd >}}
+
 ---
 title: "00_all"
 format:
