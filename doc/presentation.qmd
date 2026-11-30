@@ -80,7 +80,11 @@ Downloaded the data from url, processed and saved as tsv.
 ↓
 
 **Clean**\
-Converted the units to metric system. Recoded invalid or non-informative responses as `NA`. Removed irrelevant columns (-rownames, -ptid, -mridate) Checked missing values in every column. Removed patients with missing information.
+Converted the units to metric system. 
+Recoded invalid or non-informative responses as `NA`. 
+Removed irrelevant columns (-rownames, -ptid, -mridate). 
+Checked missing values in every column. 
+Removed patients with missing information.
 
 ↓
 
@@ -89,7 +93,8 @@ Extracted information from two columns describing smoking to make new one: 'smok
 
 ↓
 
-**Describe** Looked into distributions of all variables.
+**Describe**\ 
+Looked into distributions of all variables.
 :::
 
 ------------------------------------------------------------------------
@@ -106,7 +111,9 @@ Extracted information from two columns describing smoking to make new one: 'smok
 
 ## Results 1: Exploration
 
-Variables were classified as categorical or numerical. **Categorical variables:** death rates compared across categories using bar charts. **Numerical variables:** distributions compared by death status using boxplots.
+Variables were classified as categorical or numerical. 
+**Categorical variables:** death rates compared across categories using bar charts. 
+**Numerical variables:** distributions compared by death status using boxplots.
 
 ::::: columns
 ::: {.column width="50%"}
