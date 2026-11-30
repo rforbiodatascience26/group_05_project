@@ -73,26 +73,23 @@ To better understand mortality patterns among patients and identify which charac
 
 ## Methods: Data loading, cleaning and augmentation
 
-::: {.centered}
-**Import**  
+::: centered
+**Import**\
 Downloaded the data from url, processed and saved as tsv.
+
 ↓
 
-**Clean**  
-Converted the units to metric system.
-Recoded invalid or non-informative responses as `NA`.
-Removed irrelevant columns (-rownames, -ptid, -mridate)
-Checked missing values in every column.
-Removed patients with missing information.
+**Clean**\
+Converted the units to metric system. Recoded invalid or non-informative responses as `NA`. Removed irrelevant columns (-rownames, -ptid, -mridate) Checked missing values in every column. Removed patients with missing information.
+
 ↓
 
-**Augment**  
+**Augment**\
 Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
+
 ↓
 
-**Describe**
-Looked into distributions of all variables.
-
+**Describe** Looked into distributions of all variables.
 :::
 
 ------------------------------------------------------------------------
@@ -109,20 +106,16 @@ Looked into distributions of all variables.
 
 ## Results 1: Exploration
 
-Variables were classified as categorical or numerical. 
-**Categorical variables:** death rates compared across categories using bar charts.
-**Numerical variables:** distributions compared by death status using boxplots.
+Variables were classified as categorical or numerical. **Categorical variables:** death rates compared across categories using bar charts. **Numerical variables:** distributions compared by death status using boxplots.
 
 ::::: columns
 ::: {.column width="30%"}
-
 **Death by categorical values**
 
 ![](../results/05_analysis_1/death_by_categorical_variables.png){width="100%"}
 :::
 
 ::: {.column width="70%"}
-
 **Death by numerical values**
 
 ![](../results/05_analysis_1/numeric_variables_by_death.png){width="100%"}
@@ -170,7 +163,6 @@ Exploratory: AUCs computed on all 110 deaths, without validation.
 ![](../results/07_analysis_3/combined_mortality_plot.png){width="100%"}
 :::
 :::::
-
 
 | Patient group | p-value | Significance    |
 |---------------|--------:|-----------------|
@@ -247,7 +239,7 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
 
-**References** *(used for understanding the biological context of the variables)*:
+**References** *(used for understanding the biological context of the variables and R coding)*:
 
 ```         
 <https://med.stanford.edu/stanfordmedicine25/the25/ankle-brachial-index.html>
@@ -255,6 +247,8 @@ Lifestyle profiles were significantly associated with mortality among patients w
 <https://pubmed.ncbi.nlm.nih.gov/27496932/>
 
 <https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
+
+<https://r4ds.hadley.nz>
 ```
 
 **Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
