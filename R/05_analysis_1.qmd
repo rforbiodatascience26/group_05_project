@@ -40,8 +40,8 @@ death_table <- tableGrob(death_table)
 ggsave(
   "../results/05_analysis_1/death_variable_table.png",
   death_table,
-  width = 10,
-  height = 8,
+  width = 5,
+  height = 4,
   dpi = 300
 )
 ```
