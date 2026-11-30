@@ -21,11 +21,7 @@ Load clean data:
 clean_data <- read_tsv(file = "../data/03_dat_aug.tsv", show_col_types = FALSE)
 ```
 
-```{r}
-view(clean_data)
-```
-
-Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, stroke, diabetes):
+Preparing lifestyle and illness variables (death, smoking, alcohol consumption, physical activity, coronary heart disease, congestive heart failure, diabetes):
 
 ```{r}
 lifestyle_data <- clean_data |> 
@@ -52,7 +48,7 @@ lifestyle_data <- clean_data |>
     chd = if_else(chd > 0, "Coronary heart disease (CHD)", "No CHD")
   )
 
-view(lifestyle_data)
+lifestyle_data
 ```
 
 Checking if we have missing values in lifestyle data:
@@ -64,7 +60,7 @@ lifestyle_data |>
   count()
 ```
 
-We can see that as original dataset contains 673 values, there are no missing values
+We can see that clean dataset contains 673 values, there are no missing values.
 
 Calculating mortality percentage:
 
@@ -89,7 +85,7 @@ mortality_summary <- lifestyle_data |>
   ) |> 
   select(variable, category, total_patients, number_deaths, percentage_death)
 
-view(mortality_summary)
+mortality_summary
 ```
 
 Visualizing all characteristics by mortality percentage:
@@ -192,7 +188,7 @@ ggsave(
 )
 ```
 
-Patients with CHF and diabetes showed high mortality percentages of 40% and 31.8%, respectively. Although smoking alone was not previously found to be statistically significantly associated with mortality, investigating lifestyle characteristics together with pre-existing illnesses may show additional mortality patterns. From a biological perspective, smoking and physical inactivity may contribute to cardiovascular complications and impaired metabolic regulation. Based on this we wanted to find out if the combination of pre-existing illnesses and lifestyle factors (smoking and diabetes) is associated with higher mortality.
+Patients with CHF and diabetes showed high mortality percentages of 40% and 31.8%, respectively. Although smoking alone was not previously found to be statistically significantly associated with mortality, investigating lifestyle characteristics together with pre-existing illnesses may show additional mortality patterns. From a biological perspective, smoking and physical inactivity may contribute to cardiovascular complications and impaired metabolic regulation. Based on this we wanted to find out if the combination of pre-existing illnesses and lifestyle factors (smoking and physical inactivity) is associated with higher mortality.
 
 Selecting only patients with CHF and dividing it into four lifestyle groups:
 
