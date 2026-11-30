@@ -190,9 +190,9 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 **Key findings**
 
--   **Higher odds (**$p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), male sex (\~1.7).
--   **Lower odds (**$p < 0.05$): Higher `AAI` and `DSST`.
--   **Non-significant (**$p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
+-   **Higher odds** ($p < 0.05$): CHF (\~2.7), prior stroke (\~2.1), diabetes (\~2.1), male sex (\~1.7).
+-   **Lower odds** ($p < 0.05$): Higher `AAI` and `DSST`.
+-   **Non-significant** ($p \ge 0.05$): Smoking history, `log1p(volinf)`, and `age` after joint adjustment.
 
 ------------------------------------------------------------------------
 
@@ -201,6 +201,8 @@ Lifestyle profiles were significantly associated with mortality among patients w
 -   **Biological insights:**
 
     -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
+    
+    -Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
 
     -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
 
