@@ -169,3 +169,21 @@ ggsave(
   height = 15,
   dpi = 300)
 ```
+
+wilcoxon test 
+```{r}
+results <- map_dfr(numeric_cols, function(col) {
+  test <- wilcox.test(
+    clean_data[[col]] ~ clean_data$death)
+  
+  tibble(
+    variable = col,
+    p_value = test$p.value)})
+
+results <- results |> 
+  mutate(p_value = round(p_value, 3)) |> 
+  arrange(p_value)
+
+results
+```
+
