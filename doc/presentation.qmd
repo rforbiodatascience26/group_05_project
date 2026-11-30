@@ -217,13 +217,13 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 -   **Biological insights:**
 
-    -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
+    -   PCA showed that variables which explain variance between patients are not necessarily related to mortality.
 
     -   Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
 
-    -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
+    -   Cardiovascular and metabolic conditions (CHF, diabetes) stroke can be more strongly related with mortality.
 
-    -   Possible correlations were observed between cardiovascular health and brain damage, as patients with more brain infarcts and lower cognitive performance tended to have poorer vascular health, suggesting a link between reduced blood circulation and brain injury.
+    -   Possible correlations between cardiovascular health and brain damage, suggesting a link between reduced blood circulation and brain injury.
 
 -   **Limitations:**
 
@@ -239,7 +239,7 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
 **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
 
-```
+```         
 <https://vincentarelbundock.github.io/Rdatasets/doc/CardioDataSets/mriCardioVars_tbl_df.html>
 ```
 
