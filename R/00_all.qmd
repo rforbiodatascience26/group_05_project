@@ -1,4 +1,6 @@
 ---
 title: "00_all"
-format: html
+format:
+  html:
+    embed-resources: true
 ---
