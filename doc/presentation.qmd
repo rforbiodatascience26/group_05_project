@@ -245,4 +245,4 @@ Lifestyle profiles were significantly associated with mortality among patients w
 <https://pmc.ncbi.nlm.nih.gov/articles/PMC9721101/>
 ```
 
-**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group. :::::::
+**Declaration of AI use:** AI tools were used to assist with brainstorming, conceptual clarification, troubleshooting R code and slide formatting; all analyses and interpretations were executed and verified by the group.
