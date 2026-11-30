@@ -80,11 +80,11 @@ Downloaded the data from url, processed and saved as tsv.
 ↓
 
 **Clean**\
-Converted the units to metric system. 
-Recoded invalid or non-informative responses as `NA`. 
-Removed irrelevant columns (-rownames, -ptid, -mridate). 
-Checked missing values in every column. 
-Removed patients with missing information.
+Converted the units to metric system. \newline
+Recoded invalid or non-informative responses as `NA`. \newline
+Removed irrelevant columns (-rownames, -ptid, -mridate). \newline
+Checked missing values in every column. \newline
+Removed patients with missing information. \newline
 
 ↓
 
@@ -95,6 +95,7 @@ Extracted information from two columns describing smoking to make new one: 'smok
 
 **Describe**\ 
 Looked into distributions of all variables.
+
 :::
 
 ------------------------------------------------------------------------
