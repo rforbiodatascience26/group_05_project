@@ -9,7 +9,7 @@ author:
   - "Seimeni Maria (s263494) — @MariaS2634"
 format:
   revealjs:
-    theme: simple
+    theme: sky
     self-contained: true
     slide-number: true
 ---
@@ -96,7 +96,7 @@ Extracted information from two columns describing smoking to make new one: 'smok
 
 ## Methods: Analytical Workflow
 
--   **Exploration (`04_describe`, `05_analysis_1`):**
+-   **Exploration (`04_describe`, `05_analysis_1`):** Exploring the association between given variables and death.
 -   **Analysis 2 — PCA (`06_analysis_2`):** Unsupervised look at the structure of 29 variables, then each component and each variable checked against death.
 -   **Analysis 3 — Stratified Lifestyle Risk (`07_analysis_3`):** Identifying characteristics with the highest mortality percentages and Fisher's exact tests to investigate the statistical significance.
 -   **Analysis 4 — Cardio–Brain Correlation (`08_analysis_4`):** Exploring the correlation of cardiovascular and metabolic risk indicators with neurological markers of brain damage.
@@ -109,13 +109,13 @@ Extracted information from two columns describing smoking to make new one: 'smok
 Variables were classified as categorical or numerical. **Categorical variables:** death rates compared across categories using bar charts. **Numerical variables:** distributions compared by death status using boxplots.
 
 ::::: columns
-::: {.column width="30%"}
+::: {.column width="45%"}
 **Death by categorical values**
 
 ![](../results/05_analysis_1/death_by_categorical_variables.png){width="100%"}
 :::
 
-::: {.column width="70%"}
+::: {.column width="55%"}
 **Death by numerical values**
 
 ![](../results/05_analysis_1/numeric_variables_by_death.png){width="100%"}
@@ -238,6 +238,10 @@ Lifestyle profiles were significantly associated with mortality among patients w
 ------------------------------------------------------------------------
 
 **Resources & reproducibility:** Code and presentation built in R (Quarto), from the augmented cohort dataset (mriCardioVars).
+
+```
+<https://vincentarelbundock.github.io/Rdatasets/doc/CardioDataSets/mriCardioVars_tbl_df.html>
+```
 
 **References** *(used for understanding the biological context of the variables and R coding)*:
 
