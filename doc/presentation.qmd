@@ -66,8 +66,7 @@ How are cardiovascular and metabolic conditions, lifestyle factors and brain hea
 To better understand mortality patterns among patients and identify which characteristics are the most strongly associated with it, focusing on:
 
 -   Exploring patterns and differences among patients.
--   Investigating how lifestyle factors and pre-existing illnesses
-  together relate to mortality.
+-   Investigating how lifestyle factors and pre-existing illnesses together relate to mortality.
 -   Examining relationships between cardiovascular and brain health.
 
 ------------------------------------------------------------------------
@@ -80,9 +79,7 @@ To better understand mortality patterns among patients and identify which charac
 -   Removed irrelevant columns (-rownames, -ptid, -mridate)
 -   Checked missing values in every column
 -   Removed patients with missing information
--   Extracted information from two columns describing smoking to make new one: 
-    'smoker' ("former" - used to smoke but quit, "never" - never smoked, 
-    "current" - active smoker)
+-   Extracted information from two columns describing smoking to make new one: 'smoker' ("former" - used to smoke but quit, "never" - never smoked, "current" - active smoker)
 
 ------------------------------------------------------------------------
 
@@ -124,7 +121,6 @@ To better understand mortality patterns among patients and identify which charac
 
 ## Results 2: Unsupervised PCA & Mortality Separation (`06_analysis_2`)
 
-
 **Method:** PCA (prcomp, centred and scaled) on 29 variables from 673 patients, fitted without death; death used only afterwards, to evaluate each component and each variable.
 
 ::::: columns
@@ -141,7 +137,7 @@ To better understand mortality patterns among patients and identify which charac
 -   Variables most associated with death are not always those that dominate PC1 and PC2
 -   PCA never sees the outcome: next, a supervised approach
 
-::: {.footer}
+::: footer
 Exploratory: AUCs computed on all 110 deaths, without validation.
 :::
 
@@ -162,7 +158,7 @@ Exploratory: AUCs computed on all 110 deaths, without validation.
 ![](../results/07_analysis_3/combined_mortality_plot.png){width="100%"}
 :::
 :::::
-
+::: {style="text-align: center;"}
 **Fisher's test**
 
 | Patient group | p-value | Significance    |
@@ -220,7 +216,7 @@ Lifestyle profiles were significantly associated with mortality among patients w
 
     -   PCA showed that variables which explain variance between patients are not necessarily related to mortality and that clinical conditions associated with death did not contribute in the variation of the dataset.
     
-    -Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
+     -   Smoking and physical inactivity may contribute to poorer health and disease progression among patients with diabetes, potentially increasing their risk of mortality.
 
     -   Cardiovascular and metabolic conditions (CHF, diabetes) together with a previous stroke can be more strongly related with mortality. Lifestyle factors could influence these associations but further investigation is needed.
 
